@@ -1,8 +1,0 @@
-.output
-.vercel
-.tanstack
-bun.lock
-content
-public
-src/routeTree.gen.ts
-src/assets

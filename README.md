@@ -8,7 +8,7 @@ The source for [zaczajdel.com](https://www.zaczajdel.com), my portfolio and blog
 - [TanStack Query](https://tanstack.com/query) for the Spotify card and [TanStack Hotkeys](https://tanstack.com/hotkeys) for shortcuts
 - [Fumadocs](https://fumadocs.dev/) core and MDX for posts, search and tables of contents
 - [Tailwind CSS](https://tailwindcss.com/) 4, with themes built on CSS variables
-- [Bun](https://bun.com/) for packages and scripts, and [Vercel](https://vercel.com/) for hosting, analytics and speed insights
+- [Bun](https://bun.com/) for packages, scripts, linting, formatting and type checks, and [Vercel](https://vercel.com/) for hosting, analytics and speed insights
 
 ## Run it locally
 
@@ -25,10 +25,10 @@ The site runs at http://localhost:3000. Everything except the Spotify card works
 | `bun dev`          | Starts the dev server                                   |
 | `bun run build`    | Builds for Vercel into `.vercel/output`                 |
 | `bun preview`      | Serves the last build                                   |
-| `bun types:check`  | Checks types                                            |
-| `bun lint`         | Lints with Oxlint                                       |
+| `bun types:check`  | Checks types with Bun                                   |
+| `bun lint`         | Lints with Bun                                          |
 | `bun run doctor`   | Scans the whole project with React Doctor               |
-| `bun format`       | Formats with Prettier                                   |
+| `bun format`       | Formats with Bun                                        |
 | `bun new:post`     | Creates a blog post in `content/blogs`                  |
 | `bun spotify:auth` | Gets a new Spotify refresh token and saves it to `.env` |
 
@@ -54,6 +54,8 @@ Run `bun new:post` and answer two questions. Posts are MDX files in `content/blo
 Code blocks pick up the new colors on their own.
 
 ## Checks
+
+The lint and format settings are in `bunfig.toml`.
 
 These run on every pull request, including Dependabot's, and on every push to `main`:
 

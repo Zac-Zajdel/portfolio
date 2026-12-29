@@ -18,6 +18,10 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+      # Uses the Node version named in package.json.
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: package.json
       # Installs the Bun version named in package.json.
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
@@ -27,7 +31,7 @@ jobs:
         run: bun format:check
       - name: Lint
         if: ${{ !cancelled() }}
-        run: bun lint --deny-warnings
+        run: bun lint --max-warnings 0
       - name: Types
         if: ${{ !cancelled() }}
         run: bun types:check

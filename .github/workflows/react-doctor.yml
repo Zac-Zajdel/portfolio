@@ -32,3 +32,6 @@ jobs:
       - uses: millionco/react-doctor@695e46eee203a5d1855020191aa7e9c010a1250e # v2.4.0
         with:
           blocking: warning
+          node-version: '26'
+          # Keep this the same as the `doctor` script in package.json.
+          version: 0.9.23
