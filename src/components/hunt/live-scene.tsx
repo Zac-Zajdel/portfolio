@@ -14,7 +14,7 @@ const Cafe = lazy(() => import('@/components/hunt/cafe'));
 const Forest = lazy(() => import('@/components/hunt/forest'));
 const Fireworks = lazy(() => import('@/components/hunt/fireworks'));
 const Aurora = lazy(() => import('@/components/hunt/aurora'));
-const Moon = lazy(() => import('@/components/hunt/moon'));
+const Encounter = lazy(() => import('@/components/hunt/encounter'));
 
 // The incline is at the far end of Pittsburgh, where phones can't see it.
 const farEnd = { '--scene-x': '100%' } as CSSProperties;
@@ -54,8 +54,8 @@ function drawingFor(theme: ThemeId | null) {
       return <Fireworks />;
     case 'nord':
       return <Aurora />;
-    case 'rose-pine':
-      return <Moon />;
+    case 'close-encounter':
+      return <Encounter />;
     case 'catppuccin-latte':
       return <Cafe />;
     case 'touch-grass':
