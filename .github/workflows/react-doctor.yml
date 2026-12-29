@@ -1,0 +1,34 @@
+# Comments on pull requests with the problems they add. Pushes to main get the
+# full scan, the same as running `bun run doctor` locally.
+name: React Doctor
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+  statuses: write
+
+concurrency:
+  group: react-doctor-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  react-doctor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Needed to compare a pull request with its base branch.
+          fetch-depth: 0
+      # Installs the Bun version named in package.json.
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      # Pinned to a commit because this job can write to the repo.
+      - uses: millionco/react-doctor@695e46eee203a5d1855020191aa7e9c010a1250e # v2.4.0
+        with:
+          blocking: warning

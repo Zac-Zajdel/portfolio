@@ -55,4 +55,10 @@ Code blocks pick up the new colors on their own.
 
 ## Checks
 
-GitHub Actions runs formatting, lint, types, React Doctor and a build on every pull request and every push to `main`. On a pull request, React Doctor comments with any problems that the pull request adds.
+These run on every pull request, including Dependabot's, and on every push to `main`:
+
+- **Lint:** formatting, lint and types
+- **Build:** a full production build
+- **React Doctor:** comments on a pull request with any problems it adds, and scans the whole project on `main`
+
+Dependabot checks for package updates every Friday.
