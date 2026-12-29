@@ -1,30 +1,29 @@
 ---
 title: Dynamic Badge Tooltips
 description: Dynamic Truncating Badges with Tooltips in React
+date: 2025-07-22
 ---
 
 ## Introduction
 
-Badges are a common UI element for displaying tags, categories, or statuses. But what happens when the text inside a badge is too long to fit nicely?
-A great user experience is to show a tooltip with the full text, but only when the text is actually truncated.
-In this post, we'll explore a React component that does exactly that: it detects when a badge's text is truncated and conditionally displays a tooltip.
+Badges are a common way to show tags, categories and statuses. But what happens when the text inside one is too long to fit?
+This post walks through a React component that detects when a badge's text is cut off, and only then shows a tooltip with the full text.
 
 ## The Problem: Truncated Text in Badges
 
-When displaying tags or labels, it's common to limit their width to keep the UI clean.
-However, this can lead to text being cut off, especially for long tag names.
-Showing a tooltip with the full text is helpful but we only want to show it if the text is actually truncated.
+Limiting a badge's width keeps the UI clean, but long tag names get cut off.
+A tooltip fixes that. If every badge has one, though, most of them just repeat text you can already read.
 
 ## The Solution: Measuring Truncation in React
 
-The custom badge component solves this by:
+The badge component solves this by:
 
-1. Rendering the tag name inside a span with the TailwindCSS [truncate](https://tailwindcss.com/docs/text-overflow#truncating-text) utility class.
+1. Rendering the tag name inside a span with the Tailwind CSS [truncate](https://tailwindcss.com/docs/text-overflow#truncating-text) utility class.
 2. Using a React `ref` to access the DOM node of the span.
-3. Comparing the `span` elements [scrollWidth](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollWidth) and [clientWidth](https://developer.mozilla.org/en-US/docs/Web/API/Element/clientWidth) to determine if the text is truncated.
+3. Comparing the `span` element's [scrollWidth](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollWidth) and [clientWidth](https://developer.mozilla.org/en-US/docs/Web/API/Element/clientWidth) to determine if the text is truncated.
 4. Conditionally wrapping the badge in a tooltip if truncation is detected.
 
-Here's the relevant parts of the implementation:
+Here are the relevant parts of the implementation:
 
 ```tsx title="Truncation Detection"
 const textRef = useRef<HTMLSpanElement>(null);
@@ -55,18 +54,20 @@ return isTruncated ? (
 
 - [clientWidth](https://developer.mozilla.org/en-US/docs/Web/API/Element/clientWidth) is the visible width of the element, including padding but not the scrollbar, border, or margin.
 - [scrollWidth](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollWidth) is the total width of the element's content, including the part not visible on the screen due to overflow.
-- If `scrollWidth` is greater than `clientWidth`, it means some content is hidden (truncated).
+- If `scrollWidth` is greater than `clientWidth`, some of the text is hidden.
+
+The effect measures again when the tag's name changes. If your badges can also change width, like in a resizable table column, use a [ResizeObserver](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver) to measure again then too.
 
 ## Why This Matters
 
-This approach provides a seamless user experience: tooltips only appear when they're needed, keeping the UI clean and accessible.
-It's a great example of combining React's DOM access with simple browser APIs to solve a common problem.
+Tooltips only appear when they have something to add, so the UI stays quiet the rest of the time.
+All it takes is a `ref` and two properties the browser already keeps track of.
 
 ## Try It Yourself
 
-Below is a full implementation of my custom `TagBadge` component. I have included the associated types and color picker component for convenience for a full solution:
+Below is my full `TagBadge` component, along with the color picker and types it uses:
 
-```jsx title="TagBadge.tsx"
+```tsx title="TagBadge.tsx"
 'use client';
 
 import { Badge } from '@/components/ui/badge';
@@ -127,17 +128,13 @@ export function TagBadge({
       </span>
       <button
         type="button"
+        aria-label={`Remove ${tag.name}`}
         disabled={disabled}
         className={cn(
           'ring-offset-background focus:ring-ring ml-2 cursor-pointer rounded-full outline-none focus:ring-2 focus:ring-offset-2',
           !onRemove && 'hidden',
           disabled && 'cursor-not-allowed opacity-50',
         )}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter') {
-            onRemove?.(tag);
-          }
-        }}
         onMouseDown={(e) => {
           e.preventDefault();
           e.stopPropagation();
@@ -220,8 +217,10 @@ export function ColorPicker({
       <PopoverContent className="w-72">
         <div className="mt-0 flex flex-wrap gap-1">
           {colorPickerOptions.map((s) => (
-            <div
+            <button
               key={s.name}
+              type="button"
+              aria-label={s.name}
               style={{ background: s.color }}
               className="h-6 w-6 cursor-pointer rounded-md active:scale-105"
               onClick={() => setColor(s.name)}

@@ -1,24 +1,19 @@
 # deps
 /node_modules
 
-# generated content
+# build output
+/dist
+.output
+.nitro
+.tanstack
 .source
-
-# test & build
-/coverage
-/.next/
-/out/
-/build
+.vercel
 *.tsbuildinfo
 
 # misc
 .DS_Store
 *.pem
-/.pnp
-.pnp.js
 
-# others
+# secrets
 .env
 .env*.local
-.vercel
-next-env.d.ts

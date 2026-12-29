@@ -1,0 +1,77 @@
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { OpportunitiesLink } from '@/components/opportunities-link';
+import { Portrait } from '@/components/portrait';
+import { PostList } from '@/components/post-list';
+import { Scene } from '@/components/scene';
+import { SocialLinks } from '@/components/social-links';
+import { getPosts } from '@/lib/posts';
+import { pageHead, site } from '@/lib/site';
+
+export const Route = createFileRoute('/')({
+  loader: () => getPosts(),
+  head: () => pageHead({ path: '/' }),
+  component: Home,
+});
+
+function Home() {
+  const posts = Route.useLoaderData();
+
+  return (
+    <>
+      <section className="border-b">
+        <div className="mx-auto flex max-w-6xl flex-col-reverse gap-8 px-4 pt-10 sm:px-6 sm:pt-12 md:flex-row md:items-center md:justify-between md:gap-16">
+          <div>
+            <h1 className="display-[clamp(2.75rem,6vw,4.5rem)]">{site.name}</h1>
+            <p className="mt-2 text-xl text-muted">{site.role}</p>
+            <div className="mt-6 max-w-prose space-y-4 text-lg leading-relaxed">
+              <p>
+                I lead the engineering team behind the core platform at Rimsys,
+                which billion-dollar medtech manufacturers use to get their
+                products to market. I’ve spent more than seven years building
+                software across the full stack.
+              </p>
+              <p>
+                I’m from Pittsburgh and live in Dallas now. Away from work, I
+                like to touch grass, watch movies, and root for the Steelers. If
+                you’d like to talk about a role or a project,{' '}
+                <a
+                  href={`mailto:${site.email}`}
+                  className="link"
+                >
+                  send me an email
+                </a>
+                .
+              </p>
+            </div>
+            <div className="mt-4 -ml-2.5">
+              <SocialLinks />
+            </div>
+          </div>
+          <div className="flex shrink-0 items-center gap-4 md:flex-col">
+            <Portrait
+              className="size-20 md:size-48"
+              sizes="(min-width: 48rem) 12rem, 5rem"
+            />
+            <OpportunitiesLink />
+          </div>
+        </div>
+        <Scene className="scene-snug" />
+      </section>
+
+      <div className="mx-auto max-w-6xl px-4 pt-14 sm:px-6">
+        <section>
+          <div className="mb-6 flex items-baseline justify-between gap-4">
+            <h2 className="display-[2.25rem]">Latest posts</h2>
+            <Link
+              to="/blogs"
+              className="font-medium link"
+            >
+              See all posts
+            </Link>
+          </div>
+          <PostList posts={posts.slice(0, 3)} />
+        </section>
+      </div>
+    </>
+  );
+}

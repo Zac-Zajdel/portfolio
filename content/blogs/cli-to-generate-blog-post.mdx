@@ -1,187 +1,183 @@
 ---
-title: CLI Tool To Generate Blog Post
+title: Generating Blog Posts from the Command Line
+description: A small Bun script that asks two questions and writes a valid post
+date: 2023-12-18
+updated: 2026-12-28
 ---
 
-Command Line Interface (CLI) tools are essential in a developer's toolkit, facilitating various tasks.
-This guide aims to walkthrough the process of developing a CLI tool that generates files in [Frontmatter](https://mdxjs.com/guides/frontmatter/) format,
-similar to the one used in this blog.
+## Introduction
 
-## Prerequisites
+Every post on this site is an MDX file that starts with a block of frontmatter: a title, a description and a date.
+Copying that block from an older post works, until you forget to change the date or type a character that breaks it.
 
-Ensure the following dependencies are installed:
+I first solved this with a Node script and two packages. This is the rewrite. It has no dependencies, it's shorter, and it fixes a few bugs the first version had.
 
-- [@inquirer/prompts](https://github.com/SBoudrias/Inquirer.js)
-- [dedent](https://github.com/dmnd/dedent)
-
-```package-install
--D @inquirer/prompts dedent
+```bash
+$ bun new:post
+Title: What's New in Bun 1.5?
+Description: The parts I actually use
+Created content/blogs/whats-new-in-bun-1-5.mdx
 ```
 
-## Utilizing Inquirer
+## The Problem: Three Quiet Bugs
 
-Begin by creating a `run()` function.
-This function utilizes the Inquirer package to solicit the user's input for a title and description.
+The original script asked for a title and description, then dropped both into a template. It worked for simple titles, which is why I didn't notice these:
 
-```javascript title="blog-creation.mjs" copy
-const run = async () => {
-  const title = await input({
-    message: 'Enter Title:',
-    validate: function (value) {
-      if (!value) {
-        return 'Title is required.';
-      }
-      return true;
-    },
-  });
-  console.log(title);
+1. **Some titles broke the file.** Frontmatter is YAML, and a colon means something in YAML.
+2. **Some titles made bad URLs.** It only replaced spaces, so punctuation went straight into the file name.
+3. **It could erase a post.** Node's [writeFile](https://nodejs.org/api/fs.html#fspromiseswritefilefile-data-options) replaces a file that already exists, without asking.
 
-  const description = await input({
-    message: 'Enter description',
-    validate: function (value) {
-      if (!value) {
-        return 'Description is required.';
-      }
-      return true;
-    },
-  });
-  console.log(description);
-};
+## Asking the Questions
 
-run();
-```
+The first version used [@inquirer/prompts](https://github.com/SBoudrias/Inquirer.js) for input. Bun has the browser's [prompt](https://bun.com/docs/runtime/web-apis) function built in, and in a terminal it waits for a line of text:
 
-Key components of the above snippet:
-
-- Solicit the user for a `title` and `description`.
-- The `message` property indicates the prompt for the user.
-- The `validate` property ensures input compliance (e.g., required, length constraints).
-- Outputs the captured data using `console.log()`.
-
-## Formatting and File Generation
-
-- The `dedent` package is used for formatting the responses into a structured multi-line format.
-- Use the `fs` module to create a file with the generated content in the desired directory.
-- **NOTE**: Ensure the `filePath` aligns with your project's directory structure.
-
-```javascript title="blog-creation.mjs" copy
-const fileContent = dedent`
-    ---
-    title: ${title}
-    description: ${description}
-    ---
-
-    ## Introduction
-
-    ### Sub Header
-  `;
-const fileName = title.toLowerCase().split(' ').join('-');
-const filePath = `content/blogs/${fileName}.mdx`;
-
-// Create file
-fs.writeFile(filePath, fileContent, (err) => {
-  if (err) {
-    throw err;
-  } else {
-    console.log(`blog generated at ${filePath}`);
+```ts title="Required Answers"
+function ask(question: string) {
+  const answer = prompt(question)?.trim();
+  if (!answer) {
+    console.error('That one is required.');
+    process.exit(1);
   }
-});
-```
-
-## Executing Your Script
-
-Include your scripts reference in your `package.json`:
-
-```json title="package.json" copy
-  scripts: {
-    "make:blog": "node ./scripts/blog-creation.mjs run"
-  }
-```
-
-You now have a functional CLI tool that captures user input, formats it, and outputs a structured file!
-
-## Full Code Implementation
-
-```javascript title="blog-creation.mjs" copy
-import * as fs from 'fs';
-import dedent from 'dedent';
-import { input } from '@inquirer/prompts';
-
-function countFiles(directoryPath) {
-  return new Promise((resolve, reject) => {
-    fs.readdir(directoryPath, (err, files) => {
-      if (err) {
-        reject(`Error reading directory: ${err}`);
-      } else {
-        const fileCount = files.filter((file) =>
-          fs.statSync(`${directoryPath}/${file}`).isFile(),
-        ).length;
-        resolve(fileCount);
-      }
-    });
-  });
+  return answer;
 }
 
-const generateContent = async (answers) => {
-  const total = await countFiles('content/blogs');
-
-  return dedent`
-      ---
-      title: ${answers.title}
-      description: ${answers.description}
-      order: ${total + 1}
-      ---
-
-      ## Introduction
-
-      ### Sub Header
-    `;
-};
-
-const run = async () => {
-  const title = await input({
-    message: 'Enter Title:',
-    validate: function (value) {
-      if (!value) {
-        return 'Title is required.';
-      }
-      return true;
-    },
-  });
-  console.log(title);
-
-  const description = await input({
-    message: 'Enter description',
-    validate: function (value) {
-      if (!value) {
-        return 'Description is required.';
-      }
-      return true;
-    },
-  });
-  console.log(description);
-
-  const answers = {
-    title,
-    description,
-  };
-
-  const fileContent = await generateContent(answers);
-  const fileName = answers.title.toLowerCase().split(' ').join('-');
-  const filePath = `content/blogs/${fileName}.mdx`;
-  fs.writeFile(filePath, fileContent, (err) => {
-    if (err) {
-      throw err;
-    } else {
-      console.log(`blog generated at ${filePath}`);
-    }
-  });
-};
-
-run();
+const title = ask('Title:');
+const description = ask('Description:');
 ```
 
-Run the following command and see your code come to life!
+`prompt` returns `null` when you press Enter without typing anything. The `?.` handles that, and `trim` catches an answer that's only spaces. TypeScript knows the function either returns a string or exits, so `title` is never `null` after this.
 
-```bash copy
-bun make:blog
+## Turning a Title into a URL
+
+The file name becomes the URL, so it should only have lowercase letters, numbers and dashes:
+
+```ts title="Building the Slug"
+const slug = title
+  .toLowerCase()
+  .replace(/['’]/g, '')
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-|-$/g, '');
 ```
+
+Each step has one job:
+
+- Apostrophes are removed first, so "What's" becomes `whats` and not `what-s`.
+- Anything else that isn't a letter or number becomes a dash. The `+` turns a run of them into a single dash.
+- A dash left at the start or end is trimmed off.
+
+Here is the same title through both versions:
+
+| Version | Result                    |
+| ------- | ------------------------- |
+| Old     | `what's-new-in-bun-1.5?`  |
+| New     | `whats-new-in-bun-1-5`    |
+
+The question mark is the worst part of the old one. In a URL, it marks the end of the path.
+
+## Writing Safe Frontmatter
+
+Say the title is `Bun: a "quick" look`. Dropped straight into the template, it gives you this:
+
+```yaml
+title: Bun: a "quick" look
+```
+
+That isn't valid YAML, because the second colon looks like another key. The fix is one function call:
+
+```ts title="Escaping the Title"
+`title: ${JSON.stringify(title)}`;
+```
+
+```yaml
+title: "Bun: a \"quick\" look"
+```
+
+YAML can read JSON strings, so `JSON.stringify` adds the quotes and escapes whatever needs it.
+
+### The Date Has a Catch Too
+
+The usual way to get a date like `2026-12-28` is `toISOString().slice(0, 10)`. That gives you the date in UTC. At 9:30 at night in Dallas, it's already tomorrow there.
+
+```ts title="Today, Where You Are"
+new Date().toLocaleDateString('en-CA');
+```
+
+This uses your computer's time zone. Canadian English happens to format dates as year, month, day, which is exactly what the frontmatter needs.
+
+## Checking It at Build Time
+
+The script gets a new post off to a good start, but you can still break one by hand later. So the site checks every post against a [Zod](https://zod.dev/) schema when it builds:
+
+```ts title="collections.ts"
+schema: pageSchema.extend({
+  description: z.string(),
+  date: z.coerce.date().transform(toDay),
+  updated: z.coerce.date().transform(toDay).optional(),
+}),
+```
+
+Leave out the description and the build stops, with the file and the field that's missing:
+
+```text
+Error: [MDX] invalid frontmatter in content/blogs/x.mdx:
+- description: Invalid input: expected string, received undefined
+```
+
+## Try It Yourself
+
+Here's the full script. Change `path` to wherever your posts live:
+
+```ts title="scripts/new-post.ts"
+/** Creates a blog post: `bun new:post`. */
+import { existsSync } from 'node:fs';
+
+function ask(question: string) {
+  const answer = prompt(question)?.trim();
+  if (!answer) {
+    console.error('That one is required.');
+    process.exit(1);
+  }
+  return answer;
+}
+
+const title = ask('Title:');
+const description = ask('Description:');
+
+const slug = title
+  .toLowerCase()
+  .replace(/['’]/g, '')
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-|-$/g, '');
+const path = `content/blogs/${slug}.mdx`;
+
+if (!slug || existsSync(path)) {
+  console.error(slug ? `${path} already exists.` : 'Use letters or numbers.');
+  process.exit(1);
+}
+
+await Bun.write(
+  path,
+  `---
+title: ${JSON.stringify(title)}
+description: ${JSON.stringify(description)}
+date: ${new Date().toLocaleDateString('en-CA')}
+---
+
+## Introduction
+`,
+);
+
+console.log(`Created ${path}`);
+```
+
+Then add it to your `package.json`:
+
+```json title="package.json"
+{
+  "scripts": {
+    "new:post": "bun scripts/new-post.ts"
+  }
+}
+```
+
+Run `bun new:post`, answer two questions, and start writing.

@@ -1,0 +1,153 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/instrument-sans/index.css';
+@import '@fontsource-variable/jetbrains-mono/index.css';
+@import '@fontsource-variable/bricolage-grotesque/index.css';
+@import '@fontsource-variable/big-shoulders/index.css';
+@import '@fontsource-variable/roboto-slab/index.css';
+@import '@fontsource-variable/fraunces/index.css';
+@import '@fontsource/limelight/index.css';
+@import '@fontsource/vt323/index.css';
+@import './themes.css';
+@import './prose.css';
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-2: var(--accent-2);
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --radius-theme: var(--radius);
+
+  /* The copy button's burst. */
+  --animate-pop: pop 350ms cubic-bezier(0.34, 1.8, 0.64, 1);
+  --animate-ring: ring 500ms ease-out;
+  --animate-spark: spark 650ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  @keyframes pop {
+    from {
+      transform: scale(0.2) rotate(-35deg);
+    }
+  }
+
+  @keyframes ring {
+    from {
+      opacity: 0.9;
+      transform: scale(0.3);
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.5);
+    }
+  }
+
+  @keyframes spark {
+    from {
+      opacity: 1;
+      transform: rotate(var(--angle)) translateY(-0.4rem);
+    }
+    60% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      transform: rotate(var(--angle)) translateY(calc(var(--reach) * -1))
+        scale(0.3);
+    }
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    background: var(--bg);
+    scroll-padding-top: 2rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    transition:
+      background-color 200ms,
+      color 200ms;
+  }
+
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  button:not(:disabled),
+  label:has(input) {
+    cursor: pointer;
+  }
+}
+
+/* Display type. `--display-scale` evens out how large each theme's face looks. */
+@utility display-* {
+  font-family: var(--display), var(--font-sans);
+  font-size: calc(--value([length]) * var(--display-scale));
+  font-weight: var(--display-weight);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+/* The active theme's name. It comes from CSS so it's right before React loads. */
+@utility theme-name {
+  &::before {
+    content: var(--theme-name, 'Theme');
+  }
+}
+
+/* A theme's line drawing, tinted with its accent color. White lines show and
+   black fills hide, which is what keeps one shape in front of another. */
+@utility scene {
+  background-color: var(--accent);
+  mask: var(--scene) center bottom / cover no-repeat luminance;
+}
+
+/* Pulls a full-width scene up by its own empty space, so every theme's drawing
+   starts the same distance below what's above it. Scenes never get shorter than
+   13rem, so on phones the drawing's scale comes from its height instead. */
+@utility scene-snug {
+  min-height: 13rem;
+  margin-top: calc(1.25rem - var(--scene-top) * max(100% / 1600, 13rem / 420));
+}
+
+@utility link {
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in oklab, var(--accent) 55%, transparent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+
+  &:hover {
+    text-decoration-color: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,69 +1,58 @@
-# Learning With Zac
+# zaczajdel.com
 
-## 🎉 Features
+The source for [zaczajdel.com](https://www.zaczajdel.com), my portfolio and blog.
 
-- 🚀 [Next.js 14 (App router)](https://nextjs.org/) - Meta Framework for React
-- ⚛️ [React 19](https://react.dev/) - A library for web and native user interfaces
-- 📘 [Typescript](https://www.typescriptlang.org/) - JavaScript with syntax for types
-- 🎨 [TailwindCSS](https://tailwindcss.com/) - Class sorting, merging and linting
-- 🛠️ [Fumadocs](https://fumadocs.dev/) - MDX framework for blogs or docs
-- 🔍 [Zod](https://zod.dev/) - Schema validation library
-- 🧪 [Upstash](https://upstash.com/) - Redis database for project views
-- 💅 [Prettier](https://prettier.io/) - Code formatter
-- 🧹 [Eslint](https://eslint.org/) - Code linting tool
-- 🔹 [React Icons](https://react-icons.github.io/react-icons/) - Icons
-- ⚙️ [T3 Env](https://env.t3.gg/) - Manage your environment variables
+## Stack
 
-## 🎯 Getting started
+- [TanStack Start](https://tanstack.com/start) and React 19, with every page prerendered at build time
+- [TanStack Query](https://tanstack.com/query) for the Spotify card and [TanStack Hotkeys](https://tanstack.com/hotkeys) for shortcuts
+- [Fumadocs](https://fumadocs.dev/) core and MDX for posts, search and tables of contents
+- [Tailwind CSS](https://tailwindcss.com/) 4, with themes built on CSS variables
+- [Bun](https://bun.com/) for packages and scripts, and [Vercel](https://vercel.com/) for hosting
 
-### 1. Clone this template
+## Run it locally
 
 ```bash
-git clone https://github.com/Zac-Zajdel/portfolio.git
+bun install
+cp .env.example .env
+bun dev
 ```
 
-### 2. Install dependencies
+The site runs at http://localhost:3000. Everything except the Spotify card works without environment variables. TanStack Devtools are in the corner of the page while the dev server is running, and aren't included in builds.
 
-```bash
-pnpm install
-```
+| Command            | What it does                                            |
+| ------------------ | ------------------------------------------------------- |
+| `bun dev`          | Starts the dev server                                   |
+| `bun run build`    | Builds for Vercel into `.vercel/output`                 |
+| `bun preview`      | Serves the last build                                   |
+| `bun types:check`  | Checks types                                            |
+| `bun lint`         | Lints with Oxlint                                       |
+| `bun run doctor`   | Scans the whole project with React Doctor               |
+| `bun format`       | Formats with Prettier                                   |
+| `bun new:post`     | Creates a blog post in `content/blogs`                  |
+| `bun spotify:auth` | Gets a new Spotify refresh token and saves it to `.env` |
 
-### 3. Set up environment variables
+## Connect Spotify
 
-Create `.env` file and set env variables from `.env.example` file.
+1. Create an app in the [Spotify dashboard](https://developer.spotify.com/dashboard) and add `http://127.0.0.1:8888/callback` as a redirect URI.
+2. Put its client ID and secret in `.env`.
+3. Run `bun spotify:auth` and approve access.
+4. Copy the three `SPOTIFY_*` values to the Vercel project.
 
-### 4. Run the dev server
+Spotify expires the token after 180 days. When the card stops showing music, repeat steps 3 and 4.
 
-Start the server using this command:
+## Write a post
 
-```bash
-pnpm dev
-```
+Run `bun new:post` and answer two questions. Posts are MDX files in `content/blogs` with a `title`, `description` and `date`, and the build fails if one is missing. Add an `updated` date when you rewrite an older post.
 
-and open http://localhost:3000/ to see the landing page.
+## Add a theme
 
-## 📁 Project structure
+1. Add a block to `src/styles/themes.css`. Copy an existing one and change the values.
+2. Draw a scene in `src/assets/scenes`. It's a 1600 × 420 SVG with white lines, which the site tints with the theme's accent color. Fill shapes with black to hide what's behind them. Set `--scene-top` to the empty space above the drawing.
+3. Add the theme's id, name and note to `src/lib/themes.ts`.
 
-```bash
-.
-├── .github                         # GitHub folder
-├── .next                           # Auto-generated build files from Next.js
-├── .source                         # Auto-generated build files from Fumadocs
-├── app                             # Next JS App (App Router)
-├── components                      # React components
-├── content                         # Blog Posts
-├── lib                             # Validation, functions, and utilities
-├── scripts                         # Various scripts
-├── tailwind.config.js              # Tailwind configuration
-├── env.ts                          # T3-env build time ENV check
-```
+Code blocks pick up the new colors on their own.
 
-## 🤝 Contribution
+## Checks
 
-To contribute, please follow these steps:
-
-1. Clone the repository.
-2. Create a new branch.
-3. Make your changes and commit them.
-4. Push your changes to a PR.
-5. Create a pull request.
+GitHub Actions runs formatting, lint, types, React Doctor and a build on every pull request and every push to `main`. On a pull request, React Doctor only reports problems that the pull request adds.
