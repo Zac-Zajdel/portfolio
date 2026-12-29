@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import laptop from '@/assets/scenes/touch-grass-laptop.svg?no-inline';
+import { prefersStill } from '@/lib/motion';
 
 type Point = readonly [number, number];
 type Curve = readonly [Point, Point, Point, Point];
@@ -41,7 +42,7 @@ export function LaptopThief({ isTaken, onGrab }: LaptopThiefProps) {
 
   useEffect(() => {
     if (!isTaken) return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (prefersStill()) {
       stolen.current?.setAttribute('display', 'none');
       grabbed.current();
       return;

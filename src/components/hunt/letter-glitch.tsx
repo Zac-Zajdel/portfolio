@@ -1,11 +1,10 @@
 import { useEffect, useRef } from 'react';
+import { prefersStill } from '@/lib/motion';
+import { pick } from '@/lib/random';
 
 const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$&*()-_+=/[]{};:<>,';
 const cell = { width: 12, height: 22 };
 const CHANGES_PER_TICK = 0.03;
-
-const pick = <T,>(items: ArrayLike<T>) =>
-  items[Math.floor(Math.random() * items.length)]!;
 
 /**
  * A wall of letters that keep changing, in the theme's colors.
@@ -52,7 +51,7 @@ export function LetterGlitch({ className }: { className?: string }) {
     const resize = new ResizeObserver(fill);
     resize.observe(canvas);
 
-    const isStill = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isStill = prefersStill();
     const timer = setInterval(() => {
       if (isStill || document.hidden) return;
       const changes = columns * rows * CHANGES_PER_TICK;

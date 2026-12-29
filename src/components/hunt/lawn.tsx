@@ -11,6 +11,7 @@ import {
 import { LaptopThief } from '@/components/hunt/laptop-thief';
 import { Hotspot, Stage } from '@/components/hunt/stage';
 import { flowers, ground, growLawn, rows } from '@/lib/hunt/lawn';
+import { prefersStill } from '@/lib/motion';
 
 /** What it says, by how many seconds someone has been touching grass. */
 const messages = [
@@ -53,7 +54,7 @@ export default function Lawn() {
       rows: rowRefs.current.filter((row) => row !== null),
       flowers: flowerRefs.current.filter((flower) => flower !== null),
       onTouch: count,
-      isStill: matchMedia('(prefers-reduced-motion: reduce)').matches,
+      isStill: prefersStill(),
     });
     lawn.current = grown;
     // A breeze now and then hints that the grass can move.

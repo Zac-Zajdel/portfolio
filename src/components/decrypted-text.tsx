@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { prefersStill } from '@/lib/motion';
 
 const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#$%&*+';
 const randomGlyph = () => glyphs[Math.floor(Math.random() * glyphs.length)];
@@ -24,7 +25,7 @@ export function DecryptedText({
   const [scramble, setScramble] = useState<(string | undefined)[]>([]);
 
   useEffect(() => {
-    if (!active || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!active || prefersStill()) {
       return;
     }
     let frame = 0;

@@ -8,7 +8,8 @@ import {
 import drawing from '@/assets/scenes/tokyo-night.svg?raw';
 import { Hotspot, Stage } from '@/components/hunt/stage';
 import { lightFireworks } from '@/lib/hunt/fireworks';
-import { linesIn, pathsIn, prefersStill } from '@/lib/hunt/paths';
+import { linesIn, pathsIn } from '@/lib/hunt/paths';
+import { prefersStill } from '@/lib/motion';
 
 /** Every window in the city. They're the only upright lines this short. */
 const windows = pathsIn(drawing)

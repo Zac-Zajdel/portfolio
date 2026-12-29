@@ -5,6 +5,7 @@ import { Dialog } from '@/components/dialog';
 import { primaryButton, quietButton } from '@/components/hunt/card';
 import { credits, finalCommand } from '@/lib/hunt/credits';
 import { markFound } from '@/lib/hunt/progress';
+import { prefersStill } from '@/lib/motion';
 
 type Scene = '3' | '2' | '1' | 'credits' | 'end';
 
@@ -17,9 +18,6 @@ function sceneAt(time: number): Scene {
   if (time < NUMBER * 2) return '2';
   return time < COUNTDOWN ? '1' : 'credits';
 }
-
-const prefersStill = () =>
-  matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** A film countdown, then the credits, then where to go next. */
 export default function Film({ onClose }: { onClose: () => void }) {

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Hotspot, Stage } from '@/components/hunt/stage';
 import Ticket from '@/components/hunt/ticket';
 import { markFound, useHunt } from '@/lib/hunt/progress';
+import { prefersStill } from '@/lib/motion';
 
 /** How long the lights take to cross the globe once, in milliseconds. */
 const PASS = 1900;
@@ -45,7 +46,7 @@ export function ReunionTower() {
   // The lights cross the globe once before the ticket shows up.
   useEffect(() => {
     if (!isPassing) return;
-    const isStill = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isStill = prefersStill();
     const timer = setTimeout(
       () => {
         markFound('ticket');

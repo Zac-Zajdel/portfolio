@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import sitting from '@/assets/scenes/catppuccin-latte-cat.svg?no-inline';
+import { prefersStill } from '@/lib/motion';
 
 /** Where the cat sits, and how far it runs to be out of the drawing. */
 const home = { x: 575, y: 384 };
@@ -34,7 +35,7 @@ export function Cat({ isScared }: { isScared: boolean }) {
     const goal = isScared ? AWAY : 0;
     if (distance.current === goal) return;
 
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (prefersStill()) {
       distance.current = goal;
       show(!isScared, false);
       return;
