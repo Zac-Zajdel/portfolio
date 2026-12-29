@@ -4,7 +4,7 @@ import { Suspense, use } from 'react';
 import { PostBody } from '@/components/mdx';
 import { blogClient } from '@/lib/collections';
 import { getPost, type PostSummary } from '@/lib/posts';
-import { formatDate, pageHead, site } from '@/lib/site';
+import { formatDate, pageHead } from '@/lib/site';
 
 export const Route = createFileRoute('/blogs/$slug')({
   loader: async ({ params }) => {
@@ -60,15 +60,9 @@ function Post() {
         <PostBody Content={page.body} />
 
         <footer className="mt-16">
-          <a
-            href={`${site.repo}/blob/main/content/blogs/${post.path}`}
-            className="text-sm link"
-          >
-            Edit this post on GitHub
-          </a>
           <nav
             aria-label="More posts"
-            className="mt-6 grid gap-4 border-t pt-6 sm:grid-cols-2"
+            className="grid gap-4 border-t pt-6 sm:grid-cols-2"
           >
             <Neighbor
               label="Older"

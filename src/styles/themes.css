@@ -2,6 +2,7 @@
  * One block per theme. Everything on the site reads these variables, and any
  * element can carry its own `data-theme`, which is how the picker draws previews.
  * `--scene-top` is the empty space above a drawing, in its 1600 by 420 units.
+ * `--scene-x` is the part of the drawing phones keep, since they can't fit it all.
  */
 :root,
 [data-theme='lone-star'] {
@@ -19,7 +20,15 @@
   --display-scale: 0.94;
   --radius: 3px;
   --scene: url('../assets/scenes/lone-star.svg');
+  --scene-x: 0%;
+  --scene-front: none;
   --scene-top: 46;
+}
+
+/* Every other theme starts from these. */
+[data-theme]:where(:not([data-theme='lone-star'])) {
+  --scene-x: 50%;
+  --scene-front: none;
 }
 
 [data-theme='steel-city'] {
@@ -37,6 +46,8 @@
   --display-scale: 1.18;
   --radius: 2px;
   --scene: url('../assets/scenes/steel-city.svg');
+  /* The incline's cars are on their own layer, because they can move. */
+  --scene-front: url('../assets/scenes/steel-city-cars.svg');
   --scene-top: 62;
 }
 
@@ -108,20 +119,6 @@
   --scene-top: 0;
 }
 
-[data-theme='catppuccin-mocha'] {
-  color-scheme: dark;
-  --bg: #1e1e2e;
-  --surface: #292a3c;
-  --line: #45475a;
-  --fg: #cdd6f4;
-  --muted: #a6adc8;
-  --accent: #cba6f7;
-  --on-accent: #1e1e2e;
-  --accent-2: #a6e3a1;
-  --scene: url('../assets/scenes/catppuccin-mocha.svg');
-  --scene-top: 20;
-}
-
 [data-theme='catppuccin-latte'] {
   color-scheme: light;
   --bg: #eff1f5;
@@ -133,6 +130,9 @@
   --on-accent: #ffffff;
   --accent-2: #1a5fd0;
   --scene: url('../assets/scenes/catppuccin-latte.svg');
+  --scene-front:
+    url('../assets/scenes/catppuccin-latte-steam.svg'),
+    url('../assets/scenes/catppuccin-latte-cat.svg');
   --scene-top: 40;
 }
 
@@ -147,6 +147,7 @@
   --on-accent: #282828;
   --accent-2: #8ec07c;
   --scene: url('../assets/scenes/gruvbox.svg');
+  --scene-front: url('../assets/scenes/gruvbox-trees.svg');
   --scene-top: 22;
 }
 
@@ -161,6 +162,7 @@
   --on-accent: #191724;
   --accent-2: #9ccfd8;
   --scene: url('../assets/scenes/rose-pine.svg');
+  --scene-front: url('../assets/scenes/rose-pine-moon.svg');
   --scene-top: 11;
 }
 
@@ -175,12 +177,34 @@
   --on-accent: #2e3440;
   --accent-2: #a3be8c;
   --scene: url('../assets/scenes/nord.svg');
+  --scene-front: url('../assets/scenes/nord-aurora.svg');
   --scene-top: 2;
+}
+
+/* The prize for finishing the hunt. */
+[data-theme='touch-grass'] {
+  color-scheme: light;
+  --bg: #e6efcf;
+  --surface: #f4f8e6;
+  --line: #bccb94;
+  --fg: #1f2d14;
+  --muted: #4f6038;
+  --accent: #2f6a1f;
+  --on-accent: #f7fbe9;
+  --accent-2: #8f4a10;
+  --display: 'Fraunces Variable';
+  --display-weight: 700;
+  --display-scale: 1;
+  --radius: 12px;
+  --scene: url('../assets/scenes/touch-grass.svg');
+  --scene-front:
+    url('../assets/scenes/touch-grass-laptop.svg'),
+    url('../assets/scenes/touch-grass-lawn.svg');
+  --scene-top: 40;
 }
 
 /* The editor classics share one display face. */
 [data-theme='tokyo-night'],
-[data-theme='catppuccin-mocha'],
 [data-theme='catppuccin-latte'],
 [data-theme='gruvbox'],
 [data-theme='rose-pine'],

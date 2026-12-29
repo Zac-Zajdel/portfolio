@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
+import { LiveScene } from '@/components/hunt/live-scene';
 import { OpportunitiesLink } from '@/components/opportunities-link';
 import { Portrait } from '@/components/portrait';
 import { PostList } from '@/components/post-list';
-import { Scene } from '@/components/scene';
 import { SocialLinks } from '@/components/social-links';
 import { getPosts } from '@/lib/posts';
 import { pageHead, site } from '@/lib/site';
@@ -57,7 +57,7 @@ function Home() {
             </div>
           </div>
         </div>
-        <Scene className="scene-snug" />
+        <LiveScene />
       </section>
 
       <div className="mx-auto max-w-6xl px-4 pt-14 sm:px-6">

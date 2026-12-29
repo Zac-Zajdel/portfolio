@@ -5,7 +5,6 @@ export const site = {
   description:
     'The portfolio and blog of Zac Zajdel, a full-stack software engineer in Dallas, TX.',
   url: 'https://www.zaczajdel.com',
-  repo: 'https://github.com/Zac-Zajdel/portfolio',
   twitter: '@zac_zajdel',
   spotifyProfile: 'https://open.spotify.com/user/zaczajdel213',
 } as const;
