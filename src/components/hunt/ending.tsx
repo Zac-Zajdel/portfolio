@@ -1,11 +1,26 @@
+import { useEffect, useRef } from 'react';
 import { primaryButton } from '@/components/hunt/card';
 import { LetterGlitch } from '@/components/hunt/letter-glitch';
 import { secretTheme } from '@/lib/themes';
 
 /** The end of the hunt, already in the prize's colors. */
 export default function Ending({ onClose }: { onClose: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  // Phone browsers show the page behind this around their toolbars, and the
+  // theme doesn't change until the ending closes.
+  useEffect(() => {
+    if (!ref.current) return;
+    const { style } = document.documentElement;
+    style.backgroundColor = getComputedStyle(ref.current).backgroundColor;
+    return () => {
+      style.backgroundColor = '';
+    };
+  }, []);
+
   return (
     <div
+      ref={ref}
       data-theme={secretTheme.id}
       className="relative h-full bg-bg text-fg"
     >
