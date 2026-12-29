@@ -103,15 +103,19 @@ function applyTheme(id: string, label: string) {
   root.style.setProperty('--theme-name', JSON.stringify(label));
 }
 
-/** Show a theme without remembering it. */
-export function previewTheme(choice: ThemeChoice) {
+function showTheme(choice: ThemeChoice) {
   const id = resolveTheme(choice);
   applyTheme(id, labels[id]!);
+  // Some phone browsers color their toolbars with this.
+  const { backgroundColor } = getComputedStyle(document.documentElement);
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute('content', backgroundColor);
 }
 
 /** Show a theme and remember it for the next visit. */
 export function saveTheme(choice: ThemeChoice) {
-  previewTheme(choice);
+  showTheme(choice);
   try {
     localStorage.setItem(STORAGE_KEY, choice);
   } catch {
@@ -127,10 +131,11 @@ export function saveRandomTheme() {
   if (next) saveTheme(next.id);
 }
 
-const refresh = () => previewTheme(savedTheme());
+const refresh = () => showTheme(savedTheme());
 
 /** Keep the page right when the system theme or another tab changes it. */
 export function watchTheme() {
+  refresh();
   const media = prefersLight();
   const onStorage = (event: StorageEvent) => {
     if (event.key === STORAGE_KEY || event.key === null) refresh();

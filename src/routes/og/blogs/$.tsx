@@ -4,7 +4,7 @@ import scene from '@/assets/scenes/lone-star.svg?raw';
 import { site } from '@/lib/site';
 import { source } from '@/lib/source';
 
-const sceneUrl = `data:image/svg+xml;base64,${btoa(scene.replace('fill="#000"', 'fill="#ecdcc0"').replace('stroke="#fff"', 'stroke="#a03a15"'))}`;
+const sceneUrl = `data:image/svg+xml;base64,${btoa(scene)}`;
 
 /** `/og/blogs/image.png` is the site card, `/og/blogs/<slug>/image.png` a post's. */
 export const Route = createFileRoute('/og/blogs/$')({

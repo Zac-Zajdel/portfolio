@@ -3,6 +3,8 @@ import { type ReactNode, useEffect, useRef } from 'react';
 type DialogProps = {
   label: string;
   className?: string;
+  /** Fills the screen, so the page behind it is hidden. */
+  cover?: boolean;
   onClose: () => void;
   children: ReactNode;
 };
@@ -11,7 +13,13 @@ type DialogProps = {
  * A native modal dialog that is open for as long as it is rendered.
  * Focus starts on the element with `data-autofocus`, if there is one.
  */
-export function Dialog({ label, className, onClose, children }: DialogProps) {
+export function Dialog({
+  label,
+  className,
+  cover,
+  onClose,
+  children,
+}: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -33,6 +41,7 @@ export function Dialog({ label, className, onClose, children }: DialogProps) {
     <dialog
       ref={ref}
       aria-label={label}
+      data-cover={cover || undefined}
       className={className}
       onCancel={(event) => {
         event.preventDefault();
