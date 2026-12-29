@@ -22,15 +22,16 @@ const windows = pathsIn(drawing)
 
 const LIT_BY_EACH = 14;
 /** How long after the last launch the city starts going dark. */
-const QUIET_MS = 4000;
-const DARK_EVERY_MS = 80;
+const QUIET_MS = 3000;
+/** Windows go dark slowly at first, then faster and faster. */
+const darkEvery = (gone: number) => Math.max(12, 120 * 0.97 ** gone);
 const fuji = { left: 850, right: 1150, top: 80 };
 
 /** Tokyo. Click the sky for fireworks, or Mount Fuji for three at once. */
 export default function Fireworks() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const show = useRef<ReturnType<typeof lightFireworks>>(null);
-  const [city, setCity] = useState({ lit: 0, isQuiet: false });
+  const [city, setCity] = useState({ lit: 0, gone: 0 });
 
   useEffect(() => {
     if (!canvas.current || prefersStill()) return;
@@ -44,8 +45,8 @@ export default function Fireworks() {
   useEffect(() => {
     if (city.lit === 0) return;
     const timer = setTimeout(
-      () => setCity(({ lit }) => ({ lit: lit - 1, isQuiet: true })),
-      city.isQuiet ? DARK_EVERY_MS : QUIET_MS,
+      () => setCity(({ lit, gone }) => ({ lit: lit - 1, gone: gone + 1 })),
+      city.gone === 0 ? QUIET_MS : darkEvery(city.gone),
     );
     return () => clearTimeout(timer);
   }, [city]);
@@ -62,7 +63,7 @@ export default function Fireworks() {
     }
     setCity(({ lit }) => ({
       lit: Math.min(windows.length, lit + LIT_BY_EACH * (isFuji ? 3 : 1)),
-      isQuiet: false,
+      gone: 0,
     }));
   };
 
