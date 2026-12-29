@@ -1,12 +1,5 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/instrument-sans/index.css';
-@import '@fontsource-variable/jetbrains-mono/index.css';
-@import '@fontsource-variable/bricolage-grotesque/index.css';
-@import '@fontsource-variable/big-shoulders/index.css';
-@import '@fontsource-variable/roboto-slab/index.css';
-@import '@fontsource-variable/fraunces/index.css';
-@import '@fontsource/limelight/index.css';
-@import '@fontsource/vt323/index.css';
+@import './fonts.css';
 @import './themes.css';
 @import './prose.css';
 
