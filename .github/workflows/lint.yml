@@ -1,0 +1,33 @@
+name: Lint
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lint-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      # Installs the Bun version named in package.json.
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+
+      # Every check runs, even if an earlier one fails, so one push shows it all.
+      - name: Formatting
+        run: bun format:check
+      - name: Lint
+        if: ${{ !cancelled() }}
+        run: bun lint --deny-warnings
+      - name: Types
+        if: ${{ !cancelled() }}
+        run: bun types:check

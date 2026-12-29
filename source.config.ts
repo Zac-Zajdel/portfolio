@@ -1,27 +1,29 @@
-import {
-  defineConfig,
-  defineDocs,
-  frontmatterSchema,
-  metaSchema,
-} from 'fumadocs-mdx/config';
+import { createShikiHighlighter } from 'fumadocs-core/highlight/shiki';
+import { rehypeCodeFromHighlighter } from 'fumadocs-core/mdx-plugins/rehype-code.core';
+import { defineConfig } from 'fumadocs-mdx/config';
+import { createCssVariablesTheme, createHighlighter } from 'shiki';
 
-// You can customise Zod schemas for frontmatter and `meta.json` here
-// see https://fumadocs.dev/docs/mdx/collections
-export const docs = defineDocs({
-  dir: 'content/blogs',
-  docs: {
-    schema: frontmatterSchema,
-    postprocess: {
-      includeProcessedMarkdown: true,
-    },
-  },
-  meta: {
-    schema: metaSchema,
-  },
+// Tokens are written as CSS variables, so code blocks follow the active site theme.
+const siteTheme = createCssVariablesTheme({
+  name: 'site',
+  variablePrefix: '--code-',
 });
+
+const highlighter = createShikiHighlighter(
+  () => createHighlighter({ themes: [siteTheme], langs: [] }),
+  { theme: 'site' },
+);
 
 export default defineConfig({
   mdxOptions: {
-    // MDX options
+    rehypeCodeOptions: false,
+    rehypePlugins: (plugins) => [
+      () =>
+        rehypeCodeFromHighlighter(
+          ({ transformers }) => highlighter.override({ transformers }),
+          { icon: false },
+        ),
+      ...plugins,
+    ],
   },
 });

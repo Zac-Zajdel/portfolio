@@ -1,0 +1,208 @@
+/*
+ * One block per theme. Everything on the site reads these variables, and any
+ * element can carry its own `data-theme`, which is how the picker draws previews.
+ * `--scene-top` is the empty space above a drawing, in its 1600 by 420 units.
+ */
+:root,
+[data-theme='lone-star'] {
+  color-scheme: light;
+  --bg: #ecdcc0;
+  --surface: #f7edda;
+  --line: #cfb68f;
+  --fg: #2c1c10;
+  --muted: #66503a;
+  --accent: #a03a15;
+  --on-accent: #fff8ec;
+  --accent-2: #1f5570;
+  --display: 'Roboto Slab Variable';
+  --display-weight: 700;
+  --display-scale: 0.94;
+  --radius: 3px;
+  --scene: url('../assets/scenes/lone-star.svg');
+  --scene-top: 46;
+}
+
+[data-theme='steel-city'] {
+  color-scheme: dark;
+  --bg: #121314;
+  --surface: #1c1e20;
+  --line: #34383b;
+  --fg: #f1efe8;
+  --muted: #a8a79f;
+  --accent: #ffb612;
+  --on-accent: #161616;
+  --accent-2: #8fb8cf;
+  --display: 'Big Shoulders Variable';
+  --display-weight: 800;
+  --display-scale: 1.18;
+  --radius: 2px;
+  --scene: url('../assets/scenes/steel-city.svg');
+  --scene-top: 62;
+}
+
+[data-theme='fretboard'] {
+  color-scheme: dark;
+  --bg: #1f1410;
+  --surface: #2b1d17;
+  --line: #4c3429;
+  --fg: #f3e6d5;
+  --muted: #c2a992;
+  --accent: #e9a35c;
+  --on-accent: #1f1410;
+  --accent-2: #86c5b4;
+  --display: 'Fraunces Variable';
+  --display-weight: 600;
+  --display-scale: 1;
+  --radius: 10px;
+  --scene: url('../assets/scenes/fretboard.svg');
+  --scene-top: 172;
+}
+
+[data-theme='late-night'] {
+  color-scheme: dark;
+  --bg: #1a0a12;
+  --surface: #28101b;
+  --line: #532338;
+  --fg: #fbeee6;
+  --muted: #c9a2ad;
+  --accent: #ff6b86;
+  --on-accent: #1a0a12;
+  --accent-2: #6fdfe4;
+  --display: 'Limelight';
+  --display-weight: 400;
+  --display-scale: 0.94;
+  --radius: 0px;
+  --scene: url('../assets/scenes/late-night.svg');
+  --scene-top: 0;
+}
+
+[data-theme='phosphor'] {
+  color-scheme: dark;
+  --bg: #061008;
+  --surface: #0b1c0f;
+  --line: #1c4726;
+  --fg: #b9f5c0;
+  --muted: #73ba80;
+  --accent: #4dff78;
+  --on-accent: #061008;
+  --accent-2: #ffd166;
+  --display: 'VT323';
+  --display-weight: 400;
+  --display-scale: 1.22;
+  --radius: 0px;
+  --scene: url('../assets/scenes/phosphor.svg');
+  --scene-top: 45;
+}
+
+[data-theme='tokyo-night'] {
+  color-scheme: dark;
+  --bg: #1a1b26;
+  --surface: #24283b;
+  --line: #3b4261;
+  --fg: #c0caf5;
+  --muted: #9aa5ce;
+  --accent: #7aa2f7;
+  --on-accent: #16161e;
+  --accent-2: #bb9af7;
+  --scene: url('../assets/scenes/tokyo-night.svg');
+  --scene-top: 0;
+}
+
+[data-theme='catppuccin-mocha'] {
+  color-scheme: dark;
+  --bg: #1e1e2e;
+  --surface: #292a3c;
+  --line: #45475a;
+  --fg: #cdd6f4;
+  --muted: #a6adc8;
+  --accent: #cba6f7;
+  --on-accent: #1e1e2e;
+  --accent-2: #a6e3a1;
+  --scene: url('../assets/scenes/catppuccin-mocha.svg');
+  --scene-top: 20;
+}
+
+[data-theme='catppuccin-latte'] {
+  color-scheme: light;
+  --bg: #eff1f5;
+  --surface: #fafbfc;
+  --line: #ccd0da;
+  --fg: #4c4f69;
+  --muted: #5c5f77;
+  --accent: #8839ef;
+  --on-accent: #ffffff;
+  --accent-2: #1a5fd0;
+  --scene: url('../assets/scenes/catppuccin-latte.svg');
+  --scene-top: 40;
+}
+
+[data-theme='gruvbox'] {
+  color-scheme: dark;
+  --bg: #282828;
+  --surface: #32302f;
+  --line: #504945;
+  --fg: #ebdbb2;
+  --muted: #bdae93;
+  --accent: #fabd2f;
+  --on-accent: #282828;
+  --accent-2: #8ec07c;
+  --scene: url('../assets/scenes/gruvbox.svg');
+  --scene-top: 22;
+}
+
+[data-theme='rose-pine'] {
+  color-scheme: dark;
+  --bg: #191724;
+  --surface: #232034;
+  --line: #403d52;
+  --fg: #e0def4;
+  --muted: #a5a1c0;
+  --accent: #ebbcba;
+  --on-accent: #191724;
+  --accent-2: #9ccfd8;
+  --scene: url('../assets/scenes/rose-pine.svg');
+  --scene-top: 11;
+}
+
+[data-theme='nord'] {
+  color-scheme: dark;
+  --bg: #2e3440;
+  --surface: #3b4252;
+  --line: #4f5a70;
+  --fg: #eceff4;
+  --muted: #b8c2d3;
+  --accent: #88c0d0;
+  --on-accent: #2e3440;
+  --accent-2: #a3be8c;
+  --scene: url('../assets/scenes/nord.svg');
+  --scene-top: 2;
+}
+
+/* The editor classics share one display face. */
+[data-theme='tokyo-night'],
+[data-theme='catppuccin-mocha'],
+[data-theme='catppuccin-latte'],
+[data-theme='gruvbox'],
+[data-theme='rose-pine'],
+[data-theme='nord'] {
+  --display: 'Bricolage Grotesque Variable';
+  --display-weight: 700;
+  --display-scale: 0.96;
+  --radius: 8px;
+}
+
+/* Syntax colors come from the theme, so code always matches the page. */
+:root,
+[data-theme] {
+  --code-foreground: var(--fg);
+  --code-background: var(--surface);
+  --code-token-keyword: var(--accent);
+  --code-token-function: var(--accent-2);
+  --code-token-string: color-mix(in oklab, var(--accent-2) 65%, var(--fg));
+  --code-token-string-expression: var(--code-token-string);
+  --code-token-constant: color-mix(in oklab, var(--accent) 65%, var(--fg));
+  --code-token-parameter: var(--fg);
+  --code-token-comment: var(--muted);
+  --code-token-punctuation: var(--muted);
+  --code-token-link: var(--accent-2);
+}

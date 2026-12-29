@@ -1,6 +1,6 @@
 {
-  "name": "Learn With Zac",
-  "short_name": "LWZ",
+  "name": "Zac Zajdel",
+  "short_name": "Zac Zajdel",
   "start_url": "/",
   "icons": [
     {
@@ -14,7 +14,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#ffffff",
-  "background_color": "#ffffff",
+  "theme_color": "#ecdcc0",
+  "background_color": "#ecdcc0",
   "display": "standalone"
 }

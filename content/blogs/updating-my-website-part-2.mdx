@@ -1,0 +1,60 @@
+---
+title: Updating My Personal Website, Part 2
+description: Moving from Next.js to TanStack Start, and adding 11 themes
+date: 2026-12-28
+---
+
+Two years ago I [rebuilt this site](/blogs/updating-my-website) on Next.js 15 and Fumadocs, and said it would "stay relevant for quite some time before the next big rewrite." Well, here's the next big rewrite.
+
+The site worked fine, but it looked like a docs template with my name on it. It was also called "Learn With Zac," which I'd stopped liking because it was kind of corny. Now it's just my name.
+
+## Moving to TanStack Start
+
+There wasn't that much Next.js to replace. Images, links, fonts, page metadata and a few API routes covered most of it.
+
+Every page is built ahead of time, so nothing has to render when you visit. The only parts that run on request are search, social images and the Spotify card on my [About page](/about).
+
+I kept Fumadocs for reading the posts and dropped its UI package, because I wanted the design to be mine this time. I also switched to [Bun](https://bun.com/) for installing packages and running scripts.
+
+## Themes
+
+This is the part I was most excited about. There are 11 themes, each with its own colors and its own drawing on the home page. Some are editor classics like Tokyo Night and Gruvbox. The rest are more personal:
+
+- **Lone Star** is Dallas, where I live now. It's the one you see first.
+- **Steel City** is Pittsburgh, where I'm from, in black and gold.
+- **Fretboard** is for the guitar.
+- **Late Night Movie** is an old theater with the curtains open.
+- **Phosphor** is a green terminal screen.
+
+You can also have it match your system, which gets you Dallas in light mode and Pittsburgh in dark mode.
+
+Each theme is one block of CSS variables. This is part of Steel City:
+
+```css title="themes.css"
+[data-theme='steel-city'] {
+  --bg: #121314;
+  --fg: #f1efe8;
+  --accent: #ffb612;
+  --display: 'Big Shoulders Variable';
+  --radius: 2px;
+  --scene: url('../assets/scenes/steel-city.svg');
+}
+```
+
+Any element can have its own `data-theme`, so the preview in the picker uses the same values as the real page. The code block above does too. Switch themes and its colors change with everything else.
+
+## How I use AI
+
+AI agents are part of how I work every day, and I built this site the same way, with [Claude Code](https://claude.com/claude-code). It wrote most of the code. I decided what to build, gave it direction, and reviewed what came back.
+
+This is how I work with it:
+
+- **I plan before any code gets written.** I settle the stack, the features and what I'm leaving out first, then hand all of that over. It makes better choices when it knows what I've already ruled out.
+- **I have it read before it builds.** It goes through the existing code before changing anything. On this site, that's how I found out my Spotify card had been broken in production.
+- **I give specific feedback.** "Make it look better" doesn't get you far. "The drawing is touching the text" does. I run the site myself, click through it, and send back a list.
+- **I make it prove the work.** Types, linting, accessibility checks and a full build have to pass, and it tests changes in a real browser. I don't take "done" at face value.
+- **I audit it at the end.** Before calling this finished, I had it go back through everything it wrote and look for bugs, leftover files and code the site didn't need. It found some of each.
+
+The way I work around its limits is mostly in that list. It's fast, but it doesn't know what I like, and it can be confidently wrong. Clear direction takes care of the first one, and checking the work takes care of the second.
+
+The [source code](https://github.com/Zac-Zajdel/portfolio) is on GitHub if you want to see how any of it works.
