@@ -55,4 +55,4 @@ Code blocks pick up the new colors on their own.
 
 ## Checks
 
-GitHub Actions runs formatting, lint, types, React Doctor and a build on every pull request and every push to `main`. On a pull request, React Doctor only reports problems that the pull request adds.
+GitHub Actions runs formatting, lint, types, React Doctor and a build on every pull request and every push to `main`. On a pull request, React Doctor comments with any problems that the pull request adds.

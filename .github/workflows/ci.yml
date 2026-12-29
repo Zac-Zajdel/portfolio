@@ -18,9 +18,6 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-        with:
-          # React Doctor compares a pull request with its base branch.
-          fetch-depth: 0
       # Installs the Bun version named in package.json.
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
@@ -34,16 +31,27 @@ jobs:
       - name: Types
         if: ${{ !cancelled() }}
         run: bun types:check
-      # A pull request is only checked for problems it adds. Pushes to main get
-      # the full scan, the same as running `bun run doctor` locally.
-      - name: React Doctor (changes)
-        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
-        run: bun run doctor --scope changed --base "origin/$BASE"
-        env:
-          BASE: ${{ github.base_ref }}
-      - name: React Doctor (everything)
-        if: ${{ !cancelled() && github.event_name == 'push' }}
-        run: bun run doctor
       - name: Build
         if: ${{ !cancelled() }}
         run: bun run build
+
+  # Comments on pull requests with the problems they add. Pushes to main get the
+  # full scan, the same as running `bun run doctor` locally.
+  react-doctor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+      statuses: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Needed to compare a pull request with its base branch.
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      # Pinned to a commit because this job can write to the repo.
+      - uses: millionco/react-doctor@695e46eee203a5d1855020191aa7e9c010a1250e # v2.4.0
+        with:
+          blocking: warning
