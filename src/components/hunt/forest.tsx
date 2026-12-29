@@ -3,6 +3,7 @@ import drawing from '@/assets/scenes/gruvbox-trees.svg?raw';
 import { Squirrel } from '@/components/hunt/squirrel';
 import { Hotspot, Stage } from '@/components/hunt/stage';
 import { pathsIn } from '@/lib/hunt/paths';
+import { pick } from '@/lib/random';
 
 const PARTS = 5;
 const paths = pathsIn(drawing);
@@ -63,8 +64,7 @@ export default function Forest() {
     }
 
     shake([tree]);
-    const others = hideouts.filter((other) => other !== tree);
-    const to = others[Math.floor(Math.random() * others.length)]!;
+    const to = pick(hideouts.filter((other) => other !== tree));
     setEscapes([{ id: `${found}`, from: tree, to, delay: 0 }]);
   };
 

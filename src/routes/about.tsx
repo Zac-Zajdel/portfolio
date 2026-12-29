@@ -22,7 +22,7 @@ function About() {
       <section className="grid gap-10 md:grid-cols-[1fr_20rem] md:gap-16">
         <div>
           <h1 className="display-[clamp(3rem,8vw,5rem)]">About me</h1>
-          <div className="mt-6 max-w-prose space-y-5 text-lg leading-relaxed">
+          <div className="mt-6 max-w-measure space-y-5 text-lg leading-relaxed">
             <p>
               I’m a senior full-stack engineer with more than seven years of
               experience building and running production software. At Rimsys, I

@@ -7,7 +7,7 @@ import {
 } from 'react';
 import { Hotspot, Stage } from '@/components/hunt/stage';
 import { bands, levels, lightSky } from '@/lib/hunt/aurora';
-import { prefersStill } from '@/lib/hunt/paths';
+import { prefersStill } from '@/lib/motion';
 
 /** Nord names these two of its own aurora colors. */
 const colors = ['#b48ead', '#a3be8c'];

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { prefersStill } from '@/lib/hunt/paths';
+import { prefersStill } from '@/lib/motion';
 
 type Spot = { x: number; tip: number; base: number };
 

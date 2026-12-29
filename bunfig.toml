@@ -1,0 +1,25 @@
+[fmt]
+singleQuote = true
+singleAttributePerLine = true
+ignorePatterns = ["content", "public", "src/assets", "src/routeTree.gen.ts"]
+
+[fmt.sortTailwindcss]
+stylesheet = "./src/styles/app.css"
+
+[lint]
+typeAware = false
+plugins = ["typescript", "react", "jsx-a11y", "import", "unicorn", "oxc"]
+ignorePatterns = ["src/routeTree.gen.ts"]
+
+[lint.categories]
+correctness = "error"
+suspicious = "warn"
+
+[lint.rules]
+# Effects only return something when there is something to clean up.
+"consistent-return" = "off"
+"react/react-in-jsx-scope" = "off"
+"react/rules-of-hooks" = "error"
+"import/no-unassigned-import" = "off"
+"jsx-a11y/prefer-tag-over-role" = "off"
+"no-underscore-dangle" = ["warn", { allow = ["_splat"] }]

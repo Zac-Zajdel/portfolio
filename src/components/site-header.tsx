@@ -57,7 +57,6 @@ export function SiteHeader() {
 
         <button
           type="button"
-          aria-label="Search"
           className={button}
           onClick={() => setOpen('search')}
         >
@@ -65,6 +64,7 @@ export function SiteHeader() {
             className="size-4"
             aria-hidden
           />
+          <span className="sr-only">Search</span>
           {/* Pages are built ahead of time, so the server can't know whether the
               visitor is on a Mac. Hold the space until the browser says. */}
           <kbd

@@ -32,7 +32,7 @@ function Home() {
             <OpportunitiesLink className="hidden md:block" />
           </div>
           <div className="max-md:col-span-2">
-            <div className="mt-6 max-w-prose space-y-4 text-lg leading-relaxed">
+            <div className="mt-6 max-w-measure space-y-4 text-lg leading-relaxed">
               <p>
                 I lead the engineering team behind the core platform at Rimsys,
                 which billion-dollar medtech manufacturers use to get their

@@ -4,6 +4,7 @@ import { FourNotes } from '@/components/hunt/four-notes';
 import { Hotspot, Stage } from '@/components/hunt/stage';
 import { cityWindows } from '@/lib/hunt/city-windows';
 import { markFound, useHunt } from '@/lib/hunt/progress';
+import { prefersStill } from '@/lib/motion';
 
 const RIDE_SECONDS = 4;
 
@@ -32,7 +33,7 @@ export default function Incline() {
 
   useEffect(() => {
     if (ride !== 'climbing') return;
-    const isStill = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isStill = prefersStill();
     const timer = setTimeout(
       () => setRide('top'),
       isStill ? 0 : RIDE_SECONDS * 1000,

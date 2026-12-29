@@ -1,3 +1,5 @@
+import { pick } from '@/lib/random';
+
 /** Tokyo Night's own colors. */
 const colors = [
   '#7aa2f7',
@@ -25,8 +27,6 @@ type Firework = {
 
 const random = (low: number, high: number) =>
   low + Math.random() * (high - low);
-const pick = <T>(from: readonly T[]) =>
-  from[Math.floor(Math.random() * from.length)]!;
 
 function makeSparks(color: string) {
   // Two rings read as a ball. The inner one gets its own color.

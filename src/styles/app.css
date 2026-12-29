@@ -1,12 +1,5 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/instrument-sans/index.css';
-@import '@fontsource-variable/jetbrains-mono/index.css';
-@import '@fontsource-variable/bricolage-grotesque/index.css';
-@import '@fontsource-variable/big-shoulders/index.css';
-@import '@fontsource-variable/roboto-slab/index.css';
-@import '@fontsource-variable/fraunces/index.css';
-@import '@fontsource/limelight/index.css';
-@import '@fontsource/vt323/index.css';
+@import './fonts.css';
 @import './themes.css';
 @import './prose.css';
 
@@ -25,9 +18,14 @@
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
   --color-accent-2: var(--accent-2);
-  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    'Instrument Sans Variable', 'Instrument Sans Fallback', ui-sans-serif,
+    system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
   --radius-theme: var(--radius);
+  /* About 65 characters a line. It isn't in ch because that's the width of a "0",
+     so lines would wrap differently until the font loads. */
+  --container-measure: 43.29em;
 
   /* The copy button's burst. */
   --animate-pop: pop 350ms cubic-bezier(0.34, 1.8, 0.64, 1);
@@ -209,9 +207,10 @@
   }
 }
 
-/* Display type. `--display-scale` evens out how large each theme's face looks. */
+/* Display type. `--display-scale` evens out how large each theme's face looks.
+   System fonts fill in until it loads, since they're narrow enough not to wrap. */
 @utility display-* {
-  font-family: var(--display), var(--font-sans);
+  font-family: var(--display), ui-sans-serif, system-ui, sans-serif;
   font-size: calc(--value([length]) * var(--display-scale));
   font-weight: var(--display-weight);
   line-height: 1.02;

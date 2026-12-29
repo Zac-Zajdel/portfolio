@@ -13,6 +13,3 @@ export const linesIn = (path: string) =>
       y2: Number(y2),
     }),
   );
-
-export const prefersStill = () =>
-  matchMedia('(prefers-reduced-motion: reduce)').matches;

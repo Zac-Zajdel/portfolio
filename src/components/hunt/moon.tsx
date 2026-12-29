@@ -2,7 +2,8 @@ import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import drawing from '@/assets/scenes/rose-pine-moon.svg?raw';
 import sky from '@/assets/scenes/rose-pine.svg?raw';
 import { Hotspot, Stage } from '@/components/hunt/stage';
-import { linesIn, pathsIn, prefersStill } from '@/lib/hunt/paths';
+import { linesIn, pathsIn } from '@/lib/hunt/paths';
+import { prefersStill } from '@/lib/motion';
 
 const [halo, disc, craters, reflection] = pathsIn(drawing);
 const center = { x: 800, y: 112, radius: 62 };
