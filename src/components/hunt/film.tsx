@@ -1,5 +1,6 @@
 import { Pause, Play } from 'lucide-react';
 import { type RefObject, useEffect, useRef, useState } from 'react';
+import { CopyButton } from '@/components/copy-button';
 import { Dialog } from '@/components/dialog';
 import { primaryButton, quietButton } from '@/components/hunt/card';
 import { credits, finalCommand } from '@/lib/hunt/credits';
@@ -81,9 +82,13 @@ export default function Film({ onClose }: { onClose: () => void }) {
             Not quite. There’s one more scene after the credits. Find the old
             green screen, and type this:
           </p>
-          <p className="rounded-theme border bg-surface px-5 py-3 font-mono text-lg text-accent-2">
+          <CopyButton
+            getText={() => finalCommand}
+            label={`Copy ${finalCommand}`}
+            className="flex items-center gap-3 rounded-theme border bg-surface px-5 py-3 font-mono text-lg text-accent-2"
+          >
             {finalCommand}
-          </p>
+          </CopyButton>
           <div className="flex flex-wrap justify-center gap-3">
             <button
               type="button"
