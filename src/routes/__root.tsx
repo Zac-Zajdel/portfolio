@@ -1,3 +1,4 @@
+import bodyFont from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 import {
   createRootRoute,
   HeadContent,
@@ -29,6 +30,14 @@ export const Route = createRootRoute({
       { name: 'author', content: site.name },
     ],
     links: [
+      // Every theme uses this font, so it starts loading before the CSS is read.
+      {
+        rel: 'preload',
+        as: 'font',
+        type: 'font/woff2',
+        href: bodyFont,
+        crossOrigin: 'anonymous',
+      },
       { rel: 'stylesheet', href: appCss },
       { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
       {
