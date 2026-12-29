@@ -5,7 +5,6 @@ import { Scene } from '@/components/scene';
 import { site } from '@/lib/site';
 import {
   AUTO,
-  previewTheme,
   resolveTheme,
   savedTheme,
   saveTheme,
@@ -22,41 +21,26 @@ const options: { id: ThemeChoice; label: string; note: string }[] = [
   },
 ];
 
-/**
- * Moving through the list tries each theme on the whole page.
- * Enter or the button keeps it. Escape puts the old one back.
- */
+/** Picking a theme saves it right away. The picker stays open to try others. */
 export default function ThemePicker({ onClose }: { onClose: () => void }) {
   const [choice, setChoice] = useState(savedTheme);
   const selected = options.find((option) => option.id === choice);
-
-  const cancel = () => {
-    previewTheme(savedTheme());
-    onClose();
-  };
 
   return (
     <Dialog
       label="Choose a theme"
       cover
-      onClose={cancel}
+      onClose={onClose}
       className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-bg text-fg"
     >
-      <form
-        className="mx-auto grid min-h-full max-w-6xl grid-rows-[auto_minmax(min-content,1fr)_auto_auto] gap-x-8 gap-y-3 px-4 py-3 sm:px-6 md:grid-cols-2 md:grid-rows-[auto_1fr_auto] md:gap-y-5 md:py-6 md:tall:grid-cols-[minmax(16rem,22rem)_1fr] md:tall:grid-rows-[auto_max-content_auto] md:tall:content-start md:tall:gap-x-12 md:tall:gap-y-8 md:tall:py-8"
-        onSubmit={(event) => {
-          event.preventDefault();
-          saveTheme(choice);
-          onClose();
-        }}
-      >
+      <div className="mx-auto grid min-h-full max-w-6xl grid-rows-[auto_minmax(min-content,1fr)_auto] gap-x-8 gap-y-3 px-4 py-3 sm:px-6 md:grid-cols-2 md:grid-rows-[auto_1fr] md:gap-y-5 md:py-6 md:tall:grid-cols-[minmax(16rem,22rem)_1fr] md:tall:grid-rows-[auto_max-content] md:tall:content-start md:tall:gap-x-12 md:tall:gap-y-8 md:tall:py-8">
         <div className="flex items-center justify-between md:col-span-2">
           <h2 className="display-[1.75rem]">Choose a theme</h2>
           <button
             type="button"
-            aria-label="Close without changing the theme"
+            aria-label="Close"
             className="grid size-10 place-items-center rounded-theme border bg-surface hover:border-accent"
-            onClick={cancel}
+            onClick={onClose}
           >
             <X
               className="size-4"
@@ -85,7 +69,7 @@ export default function ThemePicker({ onClose }: { onClose: () => void }) {
             <label
               key={option.id}
               data-theme={option.id === 'auto' ? undefined : option.id}
-              className="flex min-h-10 items-center gap-3 rounded-theme border bg-bg px-3 text-fg has-checked:bg-accent has-checked:text-on-accent has-focus-visible:outline-2 has-focus-visible:outline-accent md:tall:rounded-none md:tall:border-0 md:tall:border-b md:tall:border-current/20 md:tall:bg-transparent md:tall:py-2 md:tall:pr-0 md:tall:text-inherit compact:min-h-9"
+              className="flex min-h-10 items-center gap-3 rounded-lg border bg-bg px-3 text-fg has-checked:bg-accent has-checked:text-on-accent has-focus-visible:outline-2 has-focus-visible:outline-accent md:tall:border-0 md:tall:bg-transparent md:tall:py-2 md:tall:pr-0 md:tall:text-inherit"
             >
               <input
                 type="radio"
@@ -96,7 +80,7 @@ export default function ThemePicker({ onClose }: { onClose: () => void }) {
                 className="sr-only"
                 onChange={() => {
                   setChoice(option.id);
-                  previewTheme(option.id);
+                  saveTheme(option.id);
                 }}
               />
               <span className="py-0.5 display-[1rem] md:tall:display-[1.375rem]">
@@ -107,18 +91,10 @@ export default function ThemePicker({ onClose }: { onClose: () => void }) {
           ))}
         </fieldset>
 
-        <div className="sticky bottom-0 -mb-3 flex items-center gap-4 bg-bg pb-3 md:static md:order-2 md:col-span-2 md:mb-0 md:pb-0">
-          <button
-            type="submit"
-            className="rounded-theme bg-accent px-5 py-2.5 font-semibold text-on-accent"
-          >
-            Use this theme
-          </button>
-          <p className="hidden text-sm text-muted md:pointer-fine:block">
-            Arrow keys to browse, Enter to keep, Escape to go back
-          </p>
-        </div>
-      </form>
+        <p className="hidden text-sm text-muted md:order-2 md:col-span-2 md:pointer-fine:block">
+          Arrow keys to change the theme, Escape to close
+        </p>
+      </div>
     </Dialog>
   );
 }
@@ -161,7 +137,7 @@ function ThemePreview() {
         <p className="display-[1.5rem] md:display-[2.5rem] md:tall:display-[4rem]">
           {site.name}
         </p>
-        <p className="mt-1 text-xs text-muted md:tall:mt-3 md:tall:text-base compact:hidden">
+        <p className="mt-1 text-xs text-muted md:tall:mt-3 md:tall:text-base">
           {site.role}
         </p>
         <p className="mt-4 hidden font-mono text-sm lg:tall:block">
