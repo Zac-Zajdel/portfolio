@@ -3,7 +3,7 @@ export function Scene({ className = '' }: { className?: string }) {
   return (
     <div
       aria-hidden
-      className={`pointer-events-none aspect-[1600/420] w-full opacity-80 scene ${className}`}
+      className={`pointer-events-none aspect-[1600/420] w-full scene opacity-80 ${className}`}
     />
   );
 }

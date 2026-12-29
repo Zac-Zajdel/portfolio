@@ -1,4 +1,7 @@
+import { useSyncExternalStore } from 'react';
+
 /** Colors, fonts and scenes for each theme live in `src/styles/themes.css`. */
+// The hunt's stops are spread out, so the menu's order doesn't give it away.
 export const themes = [
   {
     id: 'lone-star',
@@ -6,39 +9,14 @@ export const themes = [
     note: 'Dallas, the city I call home these days. Yes, the summers really are that hot.',
   },
   {
-    id: 'steel-city',
-    label: 'Steel City',
-    note: 'Pittsburgh, where I’m from. Go Steelers!',
-  },
-  {
-    id: 'fretboard',
-    label: 'Fretboard',
-    note: 'A guitar fretboard. I play in my spare time.',
-  },
-  {
-    id: 'late-night',
-    label: 'Late Night Movie',
-    note: 'An old movie theater, right before the film starts.',
-  },
-  {
-    id: 'phosphor',
-    label: 'Phosphor',
-    note: 'An old green-screen terminal.',
-  },
-  {
     id: 'tokyo-night',
     label: 'Tokyo Night',
     note: 'Tokyo, with Mount Fuji in the background. It’s next on my bucket list.',
   },
   {
-    id: 'catppuccin-mocha',
-    label: 'Catppuccin Mocha',
-    note: 'A cat by the window on a rainy night. I’m allergic to cats.',
-  },
-  {
-    id: 'catppuccin-latte',
-    label: 'Catppuccin Latte',
-    note: 'A cafe at 8 a.m. Still allergic to cats.',
+    id: 'steel-city',
+    label: 'Steel City',
+    note: 'Pittsburgh, where I’m from. Go Steelers!',
   },
   {
     id: 'gruvbox',
@@ -46,30 +24,57 @@ export const themes = [
     note: 'A river valley with mountains and pine trees.',
   },
   {
+    id: 'fretboard',
+    label: 'Fretboard',
+    note: 'A guitar fretboard. I play in my spare time.',
+  },
+  {
     id: 'rose-pine',
     label: 'Rosé Pine',
     note: 'The moon rising over a lake.',
+  },
+  {
+    id: 'late-night',
+    label: 'Late Night Movie',
+    note: 'An old movie theater, right before the film starts.',
   },
   {
     id: 'nord',
     label: 'Nord',
     note: 'The northern lights over a fjord.',
   },
+  {
+    id: 'phosphor',
+    label: 'Phosphor',
+    note: 'An old green-screen terminal.',
+  },
+  {
+    id: 'catppuccin-latte',
+    label: 'Catpuccino',
+    note: 'A cafe at 8 a.m. The name has a cat in it. I’m allergic to cats.',
+  },
 ] as const;
 
-export type ThemeId = (typeof themes)[number]['id'];
+/** The prize for finishing the hunt. The picker only lists it for people who did. */
+export const secretTheme = {
+  id: 'touch-grass',
+  label: 'Touch Grass',
+  note: 'You finished. Now go outside.',
+} as const;
+
+export type ThemeId = (typeof themes)[number]['id'] | typeof secretTheme.id;
 export type ThemeChoice = ThemeId | 'auto';
 
 const STORAGE_KEY = 'theme';
 
-/** What a first-time visitor sees. */
-const DEFAULT: ThemeId = 'lone-star';
+/** What a first-time visitor sees, and where the hunt starts. */
+export const DEFAULT: ThemeId = 'lone-star';
 
 /** What Auto picks for each system setting. */
 export const AUTO = { light: 'lone-star', dark: 'steel-city' } as const;
 
 const labels: Record<string, string> = Object.fromEntries(
-  themes.map(({ id, label }) => [id, label]),
+  [...themes, secretTheme].map(({ id, label }) => [id, label]),
 );
 const isThemeId = (value: unknown): value is ThemeId =>
   typeof value === 'string' && Object.hasOwn(labels, value);
@@ -147,6 +152,23 @@ export function watchTheme() {
     media.removeEventListener('change', refresh);
     window.removeEventListener('storage', onStorage);
   };
+}
+
+const subscribe = (onChange: () => void) => {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, {
+    attributeFilter: ['data-theme'],
+  });
+  return () => observer.disconnect();
+};
+
+/** The theme on the page, or null until React has loaded. */
+export function useTheme() {
+  return useSyncExternalStore(
+    subscribe,
+    () => document.documentElement.dataset.theme as ThemeId,
+    () => null,
+  );
 }
 
 /** Runs in <head> before first paint, so the page never flashes the wrong theme. */

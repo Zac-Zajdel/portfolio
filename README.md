@@ -48,7 +48,7 @@ Run `bun new:post` and answer two questions. Posts are MDX files in `content/blo
 ## Add a theme
 
 1. Add a block to `src/styles/themes.css`. Copy an existing one and change the values.
-2. Draw a scene in `src/assets/scenes`. It's a 1600 × 420 SVG. On its root element, set `stroke` to the theme's `--accent` and `fill` to its `--bg`, so shapes hide what's behind them. Set `--scene-top` to the empty space above the drawing.
+2. Draw a scene in `src/assets/scenes`. It's a 1600 × 420 SVG. On its root element, set `stroke` to the theme's `--accent` and `fill` to its `--bg`, so shapes hide what's behind them. Set `--scene-top` to the empty space above the drawing. Phones only show part of it, the middle unless you set `--scene-x`.
 3. Add the theme's id, name and note to `src/lib/themes.ts`.
 
 Code blocks pick up the new colors on their own.

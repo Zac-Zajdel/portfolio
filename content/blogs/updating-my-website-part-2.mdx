@@ -1,6 +1,6 @@
 ---
 title: Updating My Personal Website, Part 2
-description: Moving from Next.js to TanStack Start, and adding 11 themes
+description: Moving from Next.js to TanStack Start, and adding 10 themes
 date: 2026-12-28
 ---
 
@@ -18,7 +18,7 @@ I kept Fumadocs for reading the posts and dropped its UI package, because I want
 
 ## Themes
 
-This is the part I was most excited about. There are 11 themes, each with its own colors and its own drawing on the home page. Some are editor classics like Tokyo Night and Gruvbox. The rest are more personal:
+This is the part I was most excited about. There are 10 themes, each with its own colors and its own drawing on the home page. Some are editor classics like Tokyo Night and Gruvbox. The rest are more personal:
 
 - **Lone Star** is Dallas, where I live now. It's the one you see first.
 - **Steel City** is Pittsburgh, where I'm from, in black and gold.
@@ -57,4 +57,23 @@ This is how I work with it:
 
 The way I work around its limits is mostly in that list. It's fast, but it doesn't know what I like, and it can be confidently wrong. Clear direction takes care of the first one, and checking the work takes care of the second.
 
-The [source code](https://github.com/Zac-Zajdel/portfolio) is on GitHub if you want to see how any of it works.
+## The drawings do more than you'd think
+
+Switch to **Fretboard** and try clicking the strings. It's a guitar, and you can play it.
+
+The drawing itself is a plain SVG used as a CSS background, so it can't respond to anything. I put two things on top of it: an invisible button over the neck, and a second SVG that lines up exactly with the first. When you click, I convert the spot you hit into the drawing's own coordinates, and that gives me the string and the fret:
+
+```ts title="fretboard.tsx"
+const area = event.currentTarget.getBoundingClientRect();
+const x = ((event.clientX - area.left) / area.width) * 1600;
+const y = board.top + ((event.clientY - area.top) / area.height) * board.height;
+const note = noteAt(x, y);
+```
+
+The second SVG draws the string shaking where you plucked it. The sound isn't a recording either. Your browser makes each note from a short burst of noise that keeps looping through a filter, and it comes out sounding like a plucked string. It's an old trick called [Karplus-Strong](https://en.wikipedia.org/wiki/Karplus%E2%80%93Strong_string_synthesis).
+
+It works with a mouse, a finger or a keyboard, where the arrow keys move and Enter plucks.
+
+That's the only one I'm going to explain. There's something hidden in these drawings, and it's more fun if you find it yourself. The theme menu will tell you where to start.
+
+The [source code](https://github.com/Zac-Zajdel/portfolio) is on GitHub if you want to see how any of it works. Just know that it has spoilers.
