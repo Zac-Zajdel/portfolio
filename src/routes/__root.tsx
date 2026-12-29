@@ -8,6 +8,7 @@ import {
 import { lazy, Suspense, useEffect } from 'react';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
+import { VercelInsights } from '@/components/vercel-insights';
 import { site } from '@/lib/site';
 import { themeScript, watchTheme } from '@/lib/themes';
 import appCss from '@/styles/app.css?url';
@@ -73,6 +74,7 @@ function RootDocument() {
           <Outlet />
         </main>
         <SiteFooter />
+        <VercelInsights />
         <Suspense>
           <Devtools />
         </Suspense>

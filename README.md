@@ -8,7 +8,7 @@ The source for [zaczajdel.com](https://www.zaczajdel.com), my portfolio and blog
 - [TanStack Query](https://tanstack.com/query) for the Spotify card and [TanStack Hotkeys](https://tanstack.com/hotkeys) for shortcuts
 - [Fumadocs](https://fumadocs.dev/) core and MDX for posts, search and tables of contents
 - [Tailwind CSS](https://tailwindcss.com/) 4, with themes built on CSS variables
-- [Bun](https://bun.com/) for packages and scripts, and [Vercel](https://vercel.com/) for hosting
+- [Bun](https://bun.com/) for packages and scripts, and [Vercel](https://vercel.com/) for hosting, analytics and speed insights
 
 ## Run it locally
 
