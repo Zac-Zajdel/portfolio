@@ -107,6 +107,11 @@ function applyTheme(id: string, label: string) {
 export function previewTheme(choice: ThemeChoice) {
   const id = resolveTheme(choice);
   applyTheme(id, labels[id]!);
+  // Some phone browsers color their toolbars with this.
+  const { backgroundColor } = getComputedStyle(document.documentElement);
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute('content', backgroundColor);
 }
 
 /** Show a theme and remember it for the next visit. */
@@ -131,6 +136,7 @@ const refresh = () => previewTheme(savedTheme());
 
 /** Keep the page right when the system theme or another tab changes it. */
 export function watchTheme() {
+  refresh();
   const media = prefersLight();
   const onStorage = (event: StorageEvent) => {
     if (event.key === STORAGE_KEY || event.key === null) refresh();

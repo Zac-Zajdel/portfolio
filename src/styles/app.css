@@ -10,6 +10,12 @@
 @import './themes.css';
 @import './prose.css';
 
+/* Enough height to list every theme in one column. */
+@custom-variant tall (@media (height >= 50rem));
+
+/* Phones with short screens, like a folded iPhone Duo. */
+@custom-variant compact (@media (width < 48rem) and (height < 38rem));
+
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -84,6 +90,15 @@
     overflow: hidden;
   }
 
+  /* Phone browsers can show a strip of page below a full-screen dialog. */
+  body:has(dialog[data-cover]) {
+    visibility: hidden;
+  }
+
+  dialog[data-cover] {
+    visibility: visible;
+  }
+
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
@@ -116,11 +131,11 @@
   }
 }
 
-/* A theme's line drawing, tinted with its accent color. White lines show and
-   black fills hide, which is what keeps one shape in front of another. */
+/* A theme's line drawing. Each file has its theme's colors in it: the accent for
+   lines, and the background to hide what's behind a shape. Tinting them with a
+   CSS mask instead comes out solid or blurry on iPhones. */
 @utility scene {
-  background-color: var(--accent);
-  mask: var(--scene) center bottom / cover no-repeat luminance;
+  background: var(--scene) center bottom / cover no-repeat;
 }
 
 /* Pulls a full-width scene up by its own empty space, so every theme's drawing

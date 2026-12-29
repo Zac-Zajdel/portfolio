@@ -19,10 +19,19 @@ function Home() {
   return (
     <>
       <section className="border-b">
-        <div className="mx-auto flex max-w-6xl flex-col-reverse gap-8 px-4 pt-10 sm:px-6 sm:pt-12 md:flex-row md:items-center md:justify-between md:gap-16">
+        <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-x-4 px-4 pt-8 sm:px-6 sm:pt-12 md:gap-x-16">
           <div>
             <h1 className="display-[clamp(2.75rem,6vw,4.5rem)]">{site.name}</h1>
-            <p className="mt-2 text-xl text-muted">{site.role}</p>
+            <p className="mt-2 text-muted sm:text-xl">{site.role}</p>
+          </div>
+          <div className="flex flex-col items-center gap-4 md:row-span-2">
+            <Portrait
+              className="size-24 md:size-48"
+              sizes="(min-width: 48rem) 12rem, 6rem"
+            />
+            <OpportunitiesLink className="hidden md:block" />
+          </div>
+          <div className="max-md:col-span-2">
             <div className="mt-6 max-w-prose space-y-4 text-lg leading-relaxed">
               <p>
                 I lead the engineering team behind the core platform at Rimsys,
@@ -46,13 +55,6 @@ function Home() {
             <div className="mt-4 -ml-2.5">
               <SocialLinks />
             </div>
-          </div>
-          <div className="flex shrink-0 items-center gap-4 md:flex-col">
-            <Portrait
-              className="size-20 md:size-48"
-              sizes="(min-width: 48rem) 12rem, 5rem"
-            />
-            <OpportunitiesLink />
           </div>
         </div>
         <Scene className="scene-snug" />

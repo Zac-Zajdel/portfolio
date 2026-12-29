@@ -23,6 +23,8 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      // The default theme's background. `previewTheme` keeps it up to date.
+      { name: 'theme-color', content: '#ecdcc0' },
       { name: 'application-name', content: site.name },
       { name: 'author', content: site.name },
     ],
