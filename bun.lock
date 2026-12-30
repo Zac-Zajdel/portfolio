@@ -12,6 +12,7 @@
         "@fontsource-variable/jetbrains-mono": "^6.0.1",
         "@fontsource-variable/roboto-slab": "^6.0.1",
         "@fontsource/limelight": "^6.0.0",
+        "@fontsource/megrim": "^6.0.0",
         "@fontsource/vt323": "^6.0.1",
         "@tanstack/react-hotkeys": "^1.1.0",
         "@tanstack/react-query": "^5.109.0",
@@ -98,6 +99,8 @@
     "@fontsource-variable/roboto-slab": ["@fontsource-variable/roboto-slab@6.0.1", "", {}, "sha512-uVlxE34m25rYxhsY9OjSwU/J3ZhkCeGSzXC1fIbSMglN6rFzWCoX7HX4q/YSwdRc+gZp+HpkzNaAqFRUNNM+DQ=="],
 
     "@fontsource/limelight": ["@fontsource/limelight@6.0.0", "", {}, "sha512-h1zt0xoRCbbQTghdjc8Ayo2PxO+0I7mrQh1k86r1JMCIH7OxcmOHOW5HjPriN0kVU0AklKU4skEUc37slHI4DQ=="],
+
+    "@fontsource/megrim": ["@fontsource/megrim@6.0.0", "", {}, "sha512-4rSr0W8UffszWuZeUvnXM4mp3ztHmDDkIejiGkq/PZy1TeAbNGcYlz05H7hIcawJYlzXkyZ6iUi0W6+KT+ZGeA=="],
 
     "@fontsource/vt323": ["@fontsource/vt323@6.0.1", "", {}, "sha512-wVEohTVUIodupBol6shOeU1nDyWMEI95WCbix+KSvRVIX2kuylCPgp9/zmvWWvyL08HxNRSeCM8Eol1MOyhmYQ=="],
 

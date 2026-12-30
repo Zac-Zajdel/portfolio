@@ -21,13 +21,17 @@ const windows = pathsIn(drawing)
   .map(({ x1, y1 }) => `M${x1} ${y1}v7`);
 
 const LIT_BY_EACH = 14;
+/** How long after the last launch the city starts going dark. */
+const QUIET_MS = 3000;
+/** Windows go dark slowly at first, then faster and faster. */
+const darkEvery = (gone: number) => Math.max(12, 120 * 0.97 ** gone);
 const fuji = { left: 850, right: 1150, top: 80 };
 
 /** Tokyo. Click the sky for fireworks, or Mount Fuji for three at once. */
 export default function Fireworks() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const show = useRef<ReturnType<typeof lightFireworks>>(null);
-  const [lit, setLit] = useState(0);
+  const [city, setCity] = useState({ lit: 0, gone: 0 });
 
   useEffect(() => {
     if (!canvas.current || prefersStill()) return;
@@ -35,6 +39,17 @@ export default function Fireworks() {
     show.current = lights;
     return () => lights.stop();
   }, []);
+
+  // Once the sky is quiet, the last window to light up is the first to go dark.
+  // Every launch makes a new city, which starts the wait over.
+  useEffect(() => {
+    if (city.lit === 0) return;
+    const timer = setTimeout(
+      () => setCity(({ lit, gone }) => ({ lit: lit - 1, gone: gone + 1 })),
+      city.gone === 0 ? QUIET_MS : darkEvery(city.gone),
+    );
+    return () => clearTimeout(timer);
+  }, [city]);
 
   const launch = (x: number, y: number) => {
     const isFuji = x > fuji.left && x < fuji.right && y > fuji.top;
@@ -46,9 +61,10 @@ export default function Fireworks() {
       // Clicks near the rooftops still go off up in the sky.
       show.current?.launch(x, y > 170 ? 60 + (y % 80) : Math.max(50, y));
     }
-    setLit((previous) =>
-      Math.min(windows.length, previous + LIT_BY_EACH * (isFuji ? 3 : 1)),
-    );
+    setCity(({ lit }) => ({
+      lit: Math.min(windows.length, lit + LIT_BY_EACH * (isFuji ? 3 : 1)),
+      gone: 0,
+    }));
   };
 
   const launchFrom = (event: PointerEvent<HTMLElement>) => {
@@ -63,7 +79,7 @@ export default function Fireworks() {
     <Stage
       art={
         <path
-          d={windows.slice(0, lit).join('')}
+          d={windows.slice(0, city.lit).join('')}
           fill="none"
           stroke="#e0af68"
           strokeWidth="5"

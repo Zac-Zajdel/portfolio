@@ -11,7 +11,7 @@ type Scene = '3' | '2' | '1' | 'credits' | 'end';
 
 const NUMBER = 1200;
 const COUNTDOWN = NUMBER * 3;
-const ROLL_SPEED = 0.06; // pixels per millisecond
+const ROLL_SPEED = 0.15; // pixels per millisecond
 
 function sceneAt(time: number): Scene {
   if (time < NUMBER) return '3';

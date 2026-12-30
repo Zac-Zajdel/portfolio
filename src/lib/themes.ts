@@ -29,9 +29,9 @@ export const themes = [
     note: 'A guitar fretboard. I play in my spare time.',
   },
   {
-    id: 'rose-pine',
-    label: 'Rosé Pine',
-    note: 'The moon rising over a lake.',
+    id: 'close-encounter',
+    label: 'Close Encounter',
+    note: 'Kecksburg, Pennsylvania, outside Pittsburgh. People say a UFO came down there in 1965.',
   },
   {
     id: 'late-night',

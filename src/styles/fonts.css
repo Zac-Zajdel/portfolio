@@ -4,6 +4,16 @@
  */
 @import '@fontsource/limelight/latin.css';
 @import '@fontsource/vt323/latin.css';
+@import '@fontsource/megrim/latin.css';
+
+/* The alien alphabet, drawn for this site. */
+@font-face {
+  font-family: 'Visitor';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('../assets/fonts/visitor.woff2') format('woff2');
+}
 
 /* Accented letters in song titles from Spotify. */
 @font-face {

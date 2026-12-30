@@ -1,7 +1,6 @@
-import { type CSSProperties, lazy, Suspense } from 'react';
+import { lazy, Suspense } from 'react';
 import { ReunionTower } from '@/components/hunt/reunion-tower';
 import { Stage } from '@/components/hunt/stage';
-import { useHunt } from '@/lib/hunt/progress';
 import { type ThemeId, useTheme } from '@/lib/themes';
 
 // Only the drawing someone is looking at gets loaded.
@@ -14,23 +13,14 @@ const Cafe = lazy(() => import('@/components/hunt/cafe'));
 const Forest = lazy(() => import('@/components/hunt/forest'));
 const Fireworks = lazy(() => import('@/components/hunt/fireworks'));
 const Aurora = lazy(() => import('@/components/hunt/aurora'));
-const Moon = lazy(() => import('@/components/hunt/moon'));
-
-// The incline is at the far end of Pittsburgh, where phones can't see it.
-const farEnd = { '--scene-x': '100%' } as CSSProperties;
+const Encounter = lazy(() => import('@/components/hunt/encounter'));
 
 /** The home page drawing. In some themes, part of it does something. */
 export function LiveScene() {
   const theme = useTheme();
-  const { found } = useHunt();
 
   return (
-    <div
-      className="pointer-events-none relative scene-snug aspect-[1600/420] w-full overflow-x-clip"
-      style={
-        theme === 'steel-city' && found.includes('ticket') ? farEnd : undefined
-      }
-    >
+    <div className="pointer-events-none relative scene-snug aspect-[1600/420] w-full overflow-x-clip">
       <Suspense fallback={<Stage />}>{drawingFor(theme)}</Suspense>
     </div>
   );
@@ -54,8 +44,8 @@ function drawingFor(theme: ThemeId | null) {
       return <Fireworks />;
     case 'nord':
       return <Aurora />;
-    case 'rose-pine':
-      return <Moon />;
+    case 'close-encounter':
+      return <Encounter />;
     case 'catppuccin-latte':
       return <Cafe />;
     case 'touch-grass':

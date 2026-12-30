@@ -9,8 +9,9 @@ export default defineConfig({
   server: { port: 3000 },
   resolve: { tsconfigPaths: true },
   build: {
-    // Keep theme scenes as separate files so a visitor only downloads the one in use.
-    assetsInlineLimit: (file) => (file.endsWith('.svg') ? false : undefined),
+    // Keep theme scenes and fonts as separate files so a visitor only downloads the ones in use.
+    assetsInlineLimit: (file) =>
+      /\.(svg|woff2)$/.test(file) ? false : undefined,
   },
   plugins: [
     fumadocsMdx(),

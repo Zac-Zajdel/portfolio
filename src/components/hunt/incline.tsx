@@ -15,7 +15,7 @@ const descend = 'translate(-86px, 77.6px)';
 // prettier-ignore
 const stars = [
   [40, 150], [96, 92], [172, 128], [238, 78], [318, 142], [384, 96],
-  [452, 158], [536, 84], [604, 130], [1016, 88], [1176, 112], [1250, 82],
+  [452, 158], [536, 84], [604, 130], [1066, 88], [1176, 112], [1250, 82],
   [1338, 128], [1408, 84], [1474, 148], [1592, 96],
 ] as const;
 
@@ -87,7 +87,7 @@ export default function Incline() {
                 key={windows}
                 d={windows}
                 fill="none"
-                strokeWidth="6"
+                strokeWidth="3"
                 strokeLinecap="butt"
                 style={light(0.1 + index * 0.2)}
               />

@@ -1,38 +1,47 @@
 import { X } from 'lucide-react';
 import { type KeyboardEvent, lazy, Suspense, useRef, useState } from 'react';
 import { Dialog } from '@/components/dialog';
+import { Meltdown } from '@/components/hunt/meltdown';
 import { finalCommand } from '@/lib/hunt/credits';
 import { directions } from '@/lib/hunt/guide';
 import { markFound, resetHunt, useHunt } from '@/lib/hunt/progress';
 import { riddle } from '@/lib/hunt/riddle';
-import { run } from '@/lib/hunt/shell';
+import { reboot, run } from '@/lib/hunt/shell';
+import { prefersStill } from '@/lib/motion';
 import { DEFAULT, saveTheme, secretTheme } from '@/lib/themes';
 
 const Ending = lazy(() => import('@/components/hunt/ending'));
 
-type Entry = { id: number; prompt?: string; input?: string; lines: string[] };
+type Entry = {
+  id: number;
+  prompt?: string;
+  input?: string;
+  lines: string[];
+  /** Seconds before it shows up. */
+  delay?: number;
+};
 
 /** A terminal with a few working commands, and the riddle that ends the hunt. */
 export default function Terminal({ onClose }: { onClose: () => void }) {
   const { found } = useHunt();
+  const greeting =
+    found.includes('film') && !found.includes('riddle')
+      ? `You stayed for the credits. Type ${finalCommand}`
+      : 'Type help to see what works here.';
   const [entries, setEntries] = useState<Entry[]>(() => [
-    {
-      id: 0,
-      lines: [
-        found.includes('film') && !found.includes('riddle')
-          ? `You stayed for the credits. Type ${finalCommand}`
-          : 'Type help to see what works here.',
-      ],
-    },
+    { id: 0, lines: [greeting] },
   ]);
   const [input, setInput] = useState('');
   const [isPlaying, setIsPlaying] = useState(false);
   const [isFinished, setIsFinished] = useState(false);
+  const [isMelting, setIsMelting] = useState(false);
   const hintsUsed = useRef(0);
   const typed = useRef<string[]>([]);
   const recalled = useRef(0);
+  const field = useRef<HTMLInputElement>(null);
 
   const prompt = isPlaying ? 'answer:' : 'visitor:~$';
+  const promptDelay = entries.at(-1)?.delay ?? 0;
 
   const close = () => {
     if (isFinished) saveTheme(secretTheme.id);
@@ -44,6 +53,19 @@ export default function Terminal({ onClose }: { onClose: () => void }) {
       ...previous,
       { id: (previous.at(-1)?.id ?? 0) + 1, prompt, input, lines },
     ]);
+
+  const restart = () => {
+    setIsMelting(false);
+    setInput('');
+    setEntries((previous) => {
+      const next = (previous.at(-1)?.id ?? 0) + 1;
+      return [...reboot, greeting].map((line, index) => ({
+        id: next + index,
+        lines: [line],
+        delay: 0.3 + index * 0.55,
+      }));
+    });
+  };
 
   const answer = () => {
     const guess = input.trim().toLowerCase();
@@ -72,6 +94,13 @@ export default function Terminal({ onClose }: { onClose: () => void }) {
       saveTheme(DEFAULT);
       return onClose();
     }
+    if (action === 'meltdown') {
+      if (prefersStill()) return restart();
+      print([]);
+      // On phones, the keyboard would hide half of it.
+      if (matchMedia('(pointer: coarse)').matches) field.current?.blur();
+      return setIsMelting(true);
+    }
     if (typeof action === 'object') saveTheme(action.theme);
     if (action !== 'riddle') return print(lines);
     if (!found.includes('film')) {
@@ -83,6 +112,7 @@ export default function Terminal({ onClose }: { onClose: () => void }) {
   };
 
   const submit = () => {
+    if (isMelting) return;
     if (input.trim()) typed.current.push(input);
     recalled.current = typed.current.length;
     setInput('');
@@ -112,7 +142,20 @@ export default function Terminal({ onClose }: { onClose: () => void }) {
           <Ending onClose={close} />
         </Suspense>
       ) : (
-        <div className="flex h-full flex-col font-mono text-base">
+        <div className="relative flex h-full flex-col overflow-hidden font-mono text-base">
+          {isMelting && (
+            <Meltdown
+              lines={[
+                'visitor@zaczajdel.com',
+                '',
+                ...entries.flatMap((entry) => [
+                  ...(entry.prompt ? [`${entry.prompt} ${entry.input}`] : []),
+                  ...entry.lines,
+                ]),
+              ]}
+              onEnd={restart}
+            />
+          )}
           <div className="flex items-center justify-between border-b px-4 py-2 sm:px-6">
             <h2>visitor@zaczajdel.com</h2>
             <button
@@ -138,7 +181,8 @@ export default function Terminal({ onClose }: { onClose: () => void }) {
                 {entries.map((entry) => (
                   <div
                     key={entry.id}
-                    className="wrap-break-word whitespace-pre-wrap"
+                    className={`wrap-break-word whitespace-pre-wrap ${entry.delay ? 'animate-appear' : ''}`}
+                    style={{ animationDelay: `${entry.delay ?? 0}s` }}
                   >
                     {entry.prompt && (
                       <p>
@@ -151,7 +195,9 @@ export default function Terminal({ onClose }: { onClose: () => void }) {
                 ))}
               </div>
               <form
-                className="flex gap-2"
+                // After a reboot, it waits for the last line.
+                className={`flex gap-2 ${promptDelay ? 'animate-appear' : ''}`}
+                style={{ animationDelay: `${promptDelay}s` }}
                 onSubmit={(event) => {
                   event.preventDefault();
                   submit();
@@ -165,6 +211,7 @@ export default function Terminal({ onClose }: { onClose: () => void }) {
                   {prompt}
                 </label>
                 <input
+                  ref={field}
                   id="command"
                   data-autofocus
                   autoCapitalize="off"

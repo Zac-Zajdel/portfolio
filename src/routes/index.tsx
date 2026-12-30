@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
+import { DecryptedText } from '@/components/decrypted-text';
 import { LiveScene } from '@/components/hunt/live-scene';
 import { OpportunitiesLink } from '@/components/opportunities-link';
 import { Portrait } from '@/components/portrait';
@@ -6,6 +7,7 @@ import { PostList } from '@/components/post-list';
 import { SocialLinks } from '@/components/social-links';
 import { getPosts } from '@/lib/posts';
 import { pageHead, site } from '@/lib/site';
+import { useTheme } from '@/lib/themes';
 
 export const Route = createFileRoute('/')({
   loader: () => getPosts(),
@@ -15,13 +17,24 @@ export const Route = createFileRoute('/')({
 
 function Home() {
   const posts = Route.useLoaderData();
+  const isAlien = useTheme() === 'close-encounter';
 
   return (
     <>
       <section className="border-b">
         <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-x-4 px-4 pt-8 sm:px-6 sm:pt-12 md:gap-x-16">
           <div>
-            <h1 className="display-[clamp(2.75rem,6vw,4.5rem)]">{site.name}</h1>
+            <h1 className="display-[clamp(2.75rem,6vw,4.5rem)]">
+              {isAlien ? (
+                <DecryptedText
+                  text={site.name}
+                  active
+                  alien
+                />
+              ) : (
+                site.name
+              )}
+            </h1>
             <p className="mt-2 text-muted sm:text-xl">{site.role}</p>
           </div>
           <div className="flex flex-col items-center gap-4 md:row-span-2">

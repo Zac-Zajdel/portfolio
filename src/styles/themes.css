@@ -18,6 +18,7 @@
   --display: 'Roboto Slab Variable';
   --display-weight: 700;
   --display-scale: 0.94;
+  --display-stroke: 0;
   --radius: 3px;
   --scene: url('../assets/scenes/lone-star.svg');
   --scene-x: 0%;
@@ -27,6 +28,7 @@
 
 /* Every other theme starts from these. */
 [data-theme]:where(:not([data-theme='lone-star'])) {
+  --display-stroke: 0;
   --scene-x: 50%;
   --scene-front: none;
 }
@@ -46,6 +48,8 @@
   --display-scale: 1.18;
   --radius: 2px;
   --scene: url('../assets/scenes/steel-city.svg');
+  /* The incline is at the far end, and phones have to be able to tap it. */
+  --scene-x: 100%;
   /* The incline's cars are on their own layer, because they can move. */
   --scene-front: url('../assets/scenes/steel-city-cars.svg');
   --scene-top: 62;
@@ -151,19 +155,27 @@
   --scene-top: 22;
 }
 
-[data-theme='rose-pine'] {
+[data-theme='close-encounter'] {
   color-scheme: dark;
-  --bg: #191724;
-  --surface: #232034;
-  --line: #403d52;
-  --fg: #e0def4;
-  --muted: #a5a1c0;
-  --accent: #ebbcba;
-  --on-accent: #191724;
-  --accent-2: #9ccfd8;
-  --scene: url('../assets/scenes/rose-pine.svg');
-  --scene-front: url('../assets/scenes/rose-pine-moon.svg');
-  --scene-top: 11;
+  --bg: #100720;
+  --surface: #1b0f33;
+  --line: #40266a;
+  --fg: #efe6ff;
+  --muted: #b29dd3;
+  --accent: #c77dff;
+  --on-accent: #100720;
+  --accent-2: #c8ff4d;
+  --display: 'Megrim';
+  /* It only comes in one thin weight. Safari barely thickens it on its own. */
+  --display-weight: 400;
+  --display-stroke: 0.028em;
+  --display-scale: 1.06;
+  --radius: 14px 2px;
+  --scene: url('../assets/scenes/close-encounter.svg');
+  --scene-front:
+    url('../assets/scenes/close-encounter-visitors.svg'),
+    url('../assets/scenes/close-encounter-field.svg');
+  --scene-top: 44;
 }
 
 [data-theme='nord'] {
@@ -207,7 +219,6 @@
 [data-theme='tokyo-night'],
 [data-theme='catppuccin-latte'],
 [data-theme='gruvbox'],
-[data-theme='rose-pine'],
 [data-theme='nord'] {
   --display: 'Bricolage Grotesque Variable';
   --display-weight: 700;
