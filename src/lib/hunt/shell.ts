@@ -14,7 +14,8 @@ const files: Record<string, string[]> = {
 
 export type Result = {
   lines?: string[];
-  action?: 'clear' | 'exit' | 'riddle' | 'reset' | { theme: ThemeId };
+  action?:
+    'clear' | 'exit' | 'riddle' | 'reset' | 'meltdown' | { theme: ThemeId };
 };
 
 const help = [
@@ -60,6 +61,20 @@ const commands: Record<string, (words: string[], line: string) => Result> = {
 
 const lettersIn = (text: string) => text.toLowerCase().replace(/[^a-z]/g, '');
 
+/**
+ * A fork bomb, like `:(){ :|:& };:`. On a real computer it starts copies of itself
+ * until everything freezes. Here it's only text, and it isn't in the help.
+ */
+const forkBomb = /^(:|\w+)\(\)\{\1\|\1&\};?\1?$/;
+
+/** What the terminal says once it's back. */
+export const reboot = [
+  'Rebooting...',
+  'Processes: 1 (was 4,194,304)',
+  'Damage: none. This is a website.',
+  'Please don’t try that on a real computer.',
+];
+
 /** Runs one line typed into the terminal. */
 export function run(input: string): Result {
   const line = input.trim();
@@ -68,6 +83,7 @@ export function run(input: string): Result {
   if (lettersIn(line) === lettersIn(finalCommand)) {
     return { action: 'riddle' };
   }
+  if (forkBomb.test(line.replace(/\s/g, ''))) return { action: 'meltdown' };
   const [name = '', ...words] = line.split(/\s+/);
   if (Object.hasOwn(commands, name)) return commands[name]!(words, line);
   return { lines: [`${name}: command not found. Try help.`] };
