@@ -48,6 +48,8 @@
   --display-scale: 1.18;
   --radius: 2px;
   --scene: url('../assets/scenes/steel-city.svg');
+  /* The incline is at the far end, and phones have to be able to tap it. */
+  --scene-x: 100%;
   /* The incline's cars are on their own layer, because they can move. */
   --scene-front: url('../assets/scenes/steel-city-cars.svg');
   --scene-top: 62;
