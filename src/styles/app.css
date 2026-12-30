@@ -224,6 +224,7 @@
   font-family: var(--display), ui-sans-serif, system-ui, sans-serif;
   font-size: calc(--value([length]) * var(--display-scale));
   font-weight: var(--display-weight);
+  -webkit-text-stroke: var(--display-stroke) currentColor;
   line-height: 1.02;
   text-wrap: balance;
 }
